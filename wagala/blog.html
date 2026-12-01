@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Community Forum — WAGALA ESTATE</title>
+  <meta name="description" content="Real estate news, expert articles, investment tips, and community discussions from Wagala Estate Cameroon." />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    /* Blog page styles */
+    .blog-page { padding: var(--section-pad) 0; }
+    .blog-layout { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; }
+
+    /* Featured article */
+    .featured-article {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .featured-article-img { height: 100%; min-height: 340px; overflow: hidden; }
+    .featured-article-img img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
+    .featured-article:hover .featured-article-img img { transform:scale(1.04); }
+    .featured-article-body { padding: 36px; display:flex;flex-direction:column;justify-content:center; }
+    .featured-label { display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem; }
+    .featured-article h2 { font-size:1.6rem;color:var(--ivory);margin-bottom:.8rem;line-height:1.35; }
+    .featured-article p { font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem; }
+    .article-meta { font-size:.75rem;color:var(--muted); }
+    .article-meta strong { color:var(--ivory); }
+
+    /* Article grid */
+    .articles-grid { display:grid;grid-template-columns:1fr 1fr;gap:1.2rem; }
+    .article-card { background:var(--charcoal);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition); }
+    .article-card:hover { transform:translateY(-4px);box-shadow:var(--shadow-card); }
+    .article-card-img { height:180px;overflow:hidden; }
+    .article-card-img img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
+    .article-card:hover .article-card-img img { transform:scale(1.05); }
+    .article-card-body { padding:18px 20px; }
+    .article-cat { font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem; }
+    .article-card-body h3 { font-size:.98rem;color:var(--ivory);line-height:1.4;margin-bottom:.4rem; }
+    .article-card-body p { font-size:.82rem;color:var(--muted);line-height:1.6; }
+    .article-card-meta { font-size:.72rem;color:var(--muted);margin-top:.8rem;display:flex;gap:1rem; }
+
+    /* Sidebar */
+    .blog-sidebar {}
+    .sidebar-widget { background:var(--charcoal);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:1.5rem; }
+    .sidebar-widget h4 { font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--border); }
+    .cat-list { list-style:none;display:flex;flex-direction:column;gap:.5rem; }
+    .cat-list li a { display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--muted);padding:6px 0;border-bottom:1px solid rgba(201,168,76,.08);transition:color var(--transition); }
+    .cat-list li a:hover { color:var(--gold); }
+    .cat-count { font-size:.72rem;background:rgba(201,168,76,.1);color:var(--gold);padding:2px 8px;border-radius:10px; }
+    .recent-list { display:flex;flex-direction:column;gap:1rem; }
+    .recent-item { display:flex;gap:10px;align-items:flex-start; }
+    .recent-img { width:56px;height:44px;object-fit:cover;border-radius:2px;flex-shrink:0; }
+    .recent-title { font-size:.82rem;color:var(--ivory);line-height:1.4;margin-bottom:2px; }
+    .recent-date { font-size:.7rem;color:var(--muted); }
+    .search-widget { display:flex;gap:0; }
+    .search-widget input { flex:1;padding:10px 14px;background:rgba(250,247,240,.05);border:1px solid var(--border);border-right:none;border-radius:2px 0 0 2px;color:var(--ivory);outline:none;font-family:var(--font-body); }
+    .search-widget input:focus { border-color:var(--gold); }
+    .search-widget button { padding:10px 14px;background:var(--gold);color:var(--dark);border:none;border-radius:0 2px 2px 0;cursor:pointer;font-size:.9rem; }
+
+    /* Forum section */
+    .forum-section { padding: var(--section-pad) 0; background: var(--charcoal); }
+    .forum-thread { background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:20px 22px;margin-bottom:1rem;display:flex;gap:16px;align-items:flex-start;transition:border-color var(--transition); }
+    .forum-thread:hover { border-color:rgba(201,168,76,.35); }
+    .forum-avatar { width:42px;height:42px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--gold);flex-shrink:0; }
+    .forum-thread-body { flex:1; }
+    .forum-thread-title { font-size:.96rem;color:var(--ivory);margin-bottom:.3rem; }
+    .forum-thread-meta { font-size:.75rem;color:var(--muted);margin-bottom:.5rem; }
+    .forum-thread-excerpt { font-size:.84rem;color:var(--muted);line-height:1.6; }
+    .forum-stats { display:flex;gap:1rem;margin-top:.7rem; }
+    .forum-stat { font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:4px; }
+    .forum-actions { display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;flex-shrink:0; }
+    .forum-tag { padding:3px 10px;border:1px solid var(--border);border-radius:2px;font-size:.65rem;color:var(--muted); }
+    .new-post-form { background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:24px;margin-bottom:2rem; }
+    .new-post-form h4 { font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ivory);margin-bottom:1rem; }
+
+    @media(max-width:900px){
+      .blog-layout{grid-template-columns:1fr;}
+      .featured-article{grid-template-columns:1fr;}
+      .articles-grid{grid-template-columns:1fr;}
+      .featured-article-img{min-height:220px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpeg" alt="Wagala Estate" class="nav-logo-img" /><div class="nav-logo-text"><span class="nav-logo-name">WAGALLA</span><span class="nav-logo-tag">Estate · Cameroon</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Blog & Forum</span></div>
+    <p class="section-label animate-fadeup">Insights & Community</p>
+    <h1 class="section-title animate-fadeup delay-1">Real Estate <span>Knowledge Hub</span></h1>
+    <p class="section-subtitle animate-fadeup delay-2">Expert articles, market trends, investment tips, and community discussions — everything you need to navigate Cameroon's real estate market.</p>
+  </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="blog-page">
+  <div class="container">
+    <div class="blog-layout">
+
+      <!-- MAIN CONTENT -->
+      <div>
+        <!-- Featured Article -->
+        <div class="featured-article">
+          <div class="featured-article-img">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Blog" loading="lazy" />
+          </div>
+          <div class="featured-article-body">
+            <span class="featured-label">📈 Market Trends</span>
+            <h2>Yaoundé Real Estate 2025: Where Are Property Prices Headed?</h2>
+            <p>A detailed analysis of Yaoundé's housing market, the neighbourhoods attracting the most investment, and what smart buyers and investors should watch out for this year.</p>
+            <div class="article-meta">By <strong>Emmanuel Wagala</strong> · June 12, 2025 · 8 min read</div>
+            <a href="#" class="btn btn-outline-gold" style="margin-top:1.2rem;padding:10px 22px;font-size:.75rem;">Read Article →</a>
+          </div>
+        </div>
+
+        <!-- Category filter tabs -->
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <button class="filter-chip active" onclick="filterBlog(this,'all')">All</button>
+          <button class="filter-chip" onclick="filterBlog(this,'market')">Market Trends</button>
+          <button class="filter-chip" onclick="filterBlog(this,'investment')">Investment</button>
+          <button class="filter-chip" onclick="filterBlog(this,'legal')">Legal & Docs</button>
+          <button class="filter-chip" onclick="filterBlog(this,'lifestyle')">Lifestyle</button>
+          <button class="filter-chip" onclick="filterBlog(this,'sustainability')">Sustainability</button>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="articles-grid" id="articlesGrid">
+          <div class="article-card" data-cat="investment">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Investment</p>
+              <h3>5 Steps to Your First Rental Property in Cameroon</h3>
+              <p>A step-by-step guide for first-time property investors: budgeting, financing, neighbourhood selection, and avoiding common pitfalls.</p>
+              <div class="article-card-meta"><span>May 28, 2025</span><span>5 min read</span></div>
+            </div>
+          </div>
+          <div class="article-card" data-cat="legal">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Legal</p>
+              <h3>Land Title Process Explained Step by Step</h3>
+              <p>Everything you need to know about obtaining a titre foncier in Cameroon, from initial survey to final registration.</p>
+              <div class="article-card-meta"><span>May 5, 2025</span><span>6 min read</span></div>
+            </div>
+          </div>
+          <div class="article-card" data-cat="lifestyle">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Lifestyle</p>
+              <h3>Best Neighbourhoods for Families in Yaoundé 2025</h3>
+              <p>A neighbourhood-by-neighbourhood breakdown covering schools, safety, transport, amenities, and price ranges.</p>
+              <div class="article-card-meta"><span>Apr 18, 2025</span><span>7 min read</span></div>
+            </div>
+          </div>
+          <div class="article-card" data-cat="sustainability">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Sustainability</p>
+              <h3>Solar-Powered Homes: Worth the Investment in Cameroon?</h3>
+              <p>An honest look at costs, savings, incentives, and which types of properties benefit most from solar energy installation.</p>
+              <div class="article-card-meta"><span>Apr 2, 2025</span><span>5 min read</span></div>
+            </div>
+          </div>
+          <div class="article-card" data-cat="market">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Market Trends</p>
+              <h3>How Yaoundé's Expat Market Is Driving Luxury Rentals</h3>
+              <p>Rising demand from international organisations and NGOs is reshaping the premium rental segment in Bastos and beyond.</p>
+              <div class="article-card-meta"><span>Mar 20, 2025</span><span>4 min read</span></div>
+            </div>
+          </div>
+          <div class="article-card" data-cat="investment">
+            <div class="article-card-img"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80" alt="" loading="lazy" /></div>
+            <div class="article-card-body">
+              <p class="article-cat">Investment</p>
+              <h3>Guest Houses vs Long-Term Rentals: Which Earns More?</h3>
+              <p>A detailed ROI comparison between short-stay hospitality and traditional residential rentals in Yaoundé's current market.</p>
+              <div class="article-card-meta"><span>Mar 8, 2025</span><span>6 min read</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" style="margin-top:2rem;">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="blog-sidebar">
+
+        <div class="sidebar-widget">
+          <h4>Search Articles</h4>
+          <div class="search-widget">
+            <input type="text" placeholder="Search…" />
+            <button>🔍</button>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Categories</h4>
+          <ul class="cat-list">
+            <li><a href="#">Market Trends <span class="cat-count">12</span></a></li>
+            <li><a href="#">Investment Tips <span class="cat-count">9</span></a></li>
+            <li><a href="#">Legal & Documentation <span class="cat-count">7</span></a></li>
+            <li><a href="#">Lifestyle & Comfort <span class="cat-count">8</span></a></li>
+            <li><a href="#">Sustainability <span class="cat-count">4</span></a></li>
+            <li><a href="#">Industry News <span class="cat-count">6</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Recent Posts</h4>
+          <div class="recent-list">
+            <div class="recent-item">
+              <img class="recent-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=100&q=60" alt="" />
+              <div><div class="recent-title">Yaoundé Real Estate 2025: Where Are Prices Headed?</div><div class="recent-date">June 12, 2025</div></div>
+            </div>
+            <div class="recent-item">
+              <img class="recent-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=100&q=60" alt="" />
+              <div><div class="recent-title">5 Steps to Your First Rental Property</div><div class="recent-date">May 28, 2025</div></div>
+            </div>
+            <div class="recent-item">
+              <img class="recent-img" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=100&q=60" alt="" />
+              <div><div class="recent-title">Land Title Process Explained</div><div class="recent-date">May 5, 2025</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.25);">
+          <h4>Get Property Alerts</h4>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;">Receive new listings matching your criteria directly to your inbox.</p>
+          <input type="email" placeholder="your@email.com" style="width:100%;padding:10px 14px;background:rgba(250,247,240,.05);border:1px solid var(--border);border-radius:2px;color:var(--ivory);font-family:var(--font-body);outline:none;margin-bottom:.6rem;" />
+          <button class="btn btn-gold" style="width:100%;padding:10px;">Subscribe →</button>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY FORUM -->
+<section class="forum-section">
+  <div class="container">
+    <p class="section-label">Community</p>
+    <h2 class="section-title">Discussion <span>Forum</span></h2>
+    <p class="section-subtitle" style="margin-bottom:2rem;">Ask questions, share experiences, and connect with other property owners and renters in Cameroon.</p>
+
+    <!-- New post form -->
+    <div class="new-post-form">
+      <h4>Start a Discussion</h4>
+      <div class="form-group"><label>Topic / Question</label><input type="text" placeholder="e.g. What is the average rent in Bastos right now?" /></div>
+      <div class="form-group">
+        <label>Category</label>
+        <select>
+          <option>General Q&A</option>
+          <option>Property Recommendations</option>
+          <option>Legal Advice</option>
+          <option>Investment Discussion</option>
+          <option>Neighbourhood Reviews</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Your Message</label><textarea rows="3" placeholder="Share more details about your question or experience…"></textarea></div>
+      <button class="btn btn-gold" onclick="postThread(this)">Post to Community →</button>
+    </div>
+
+    <!-- Threads -->
+    <div id="forumThreads">
+      <div class="forum-thread">
+        <div class="forum-avatar">A</div>
+        <div class="forum-thread-body">
+          <h4 class="forum-thread-title">What are the best neighbourhoods under 100,000 FCFA/mo for a young professional?</h4>
+          <div class="forum-thread-meta">Posted by <strong style="color:var(--ivory);">Amina K.</strong> · 2 days ago · Property Recommendations</div>
+          <p class="forum-thread-excerpt">I'm moving to Yaoundé for work next month and have a budget of about 90,000 FCFA per month. I need to be close to public transport. Any recommendations would be greatly appreciated!</p>
+          <div class="forum-stats">
+            <span class="forum-stat">💬 14 replies</span>
+            <span class="forum-stat">👁 234 views</span>
+            <span class="forum-stat">❤️ 8 likes</span>
+          </div>
+        </div>
+        <div class="forum-actions">
+          <span class="forum-tag">Popular</span>
+          <button class="dash-action-btn" style="font-size:.72rem;padding:5px 12px;">Reply</button>
+        </div>
+      </div>
+
+      <div class="forum-thread">
+        <div class="forum-avatar">R</div>
+        <div class="forum-thread-body">
+          <h4 class="forum-thread-title">Has anyone dealt with land title disputes in Cameroon? What are the steps?</h4>
+          <div class="forum-thread-meta">Posted by <strong style="color:var(--ivory);">Rodrigue M.</strong> · 4 days ago · Legal Advice</div>
+          <p class="forum-thread-excerpt">I recently discovered that my land title is being contested by a neighbouring landowner. I have all my original documents. What legal steps should I take?</p>
+          <div class="forum-stats">
+            <span class="forum-stat">💬 6 replies</span>
+            <span class="forum-stat">👁 178 views</span>
+            <span class="forum-stat">❤️ 3 likes</span>
+          </div>
+        </div>
+        <div class="forum-actions">
+          <span class="forum-tag">Legal</span>
+          <button class="dash-action-btn" style="font-size:.72rem;padding:5px 12px;">Reply</button>
+        </div>
+      </div>
+
+      <div class="forum-thread">
+        <div class="forum-avatar">S</div>
+        <div class="forum-thread-body">
+          <h4 class="forum-thread-title">Guest house vs long-term rental — which earns more passive income?</h4>
+          <div class="forum-thread-meta">Posted by <strong style="color:var(--ivory);">Sandra B.</strong> · 1 week ago · Investment Discussion</div>
+          <p class="forum-thread-excerpt">I have a 3-bedroom house in Nlongkak and I'm deciding between converting it to a guest house or keeping it as a long-term rental. Any advice from people who've done both?</p>
+          <div class="forum-stats">
+            <span class="forum-stat">💬 21 replies</span>
+            <span class="forum-stat">👁 412 views</span>
+            <span class="forum-stat">❤️ 15 likes</span>
+          </div>
+        </div>
+        <div class="forum-actions">
+          <span class="forum-tag">Hot 🔥</span>
+          <button class="dash-action-btn" style="font-size:.72rem;padding:5px 12px;">Reply</button>
+        </div>
+      </div>
+
+      <div class="forum-thread">
+        <div class="forum-avatar">P</div>
+        <div class="forum-thread-body">
+          <h4 class="forum-thread-title">Review: Mendong neighbourhood — pros, cons, and what to expect</h4>
+          <div class="forum-thread-meta">Posted by <strong style="color:var(--ivory);">Pierre A.</strong> · 2 weeks ago · Neighbourhood Reviews</div>
+          <p class="forum-thread-excerpt">I've lived in Mendong for 3 years. Here's my honest review: transport options, security situation, schools, noise levels and what the landlords are actually like.</p>
+          <div class="forum-stats">
+            <span class="forum-stat">💬 9 replies</span>
+            <span class="forum-stat">👁 320 views</span>
+            <span class="forum-stat">❤️ 12 likes</span>
+          </div>
+        </div>
+        <div class="forum-actions">
+          <span class="forum-tag">Review</span>
+          <button class="dash-action-btn" style="font-size:.72rem;padding:5px 12px;">Reply</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div><div class="footer-brand-tag">Estate · Cameroon</div><p class="footer-desc">Yaoundé's trusted real estate agency since 2012.</p><p class="footer-motto">"Dream, invest, &amp; live comfortable"</p></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="listings.html">Listings</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog & Forum</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377<br>+(237) 654-766-742</div></div><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div>Yaoundé, Cameroon</div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Wagala Estate. All rights reserved.</span><div class="footer-socials"><a href="#">f</a><a href="#">𝕏</a><a href="#">💬</a></div></div>
+  </div>
+</footer>
+
+<script>
+function filterBlog(btn, cat) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.article-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+function postThread(btn) {
+  const title = document.querySelector('.new-post-form input[type="text"]').value.trim();
+  if (!title) return;
+  const threads = document.getElementById('forumThreads');
+  const initials = 'Y'; // "You"
+  threads.insertAdjacentHTML('afterbegin', `
+    <div class="forum-thread" style="border-color:rgba(201,168,76,.4);">
+      <div class="forum-avatar">${initials}</div>
+      <div class="forum-thread-body">
+        <h4 class="forum-thread-title">${title}</h4>
+        <div class="forum-thread-meta">Posted by <strong style="color:var(--ivory);">You</strong> · Just now · General Q&A</div>
+        <p class="forum-thread-excerpt">${document.querySelector('.new-post-form textarea').value || '—'}</p>
+        <div class="forum-stats"><span class="forum-stat">💬 0 replies</span><span class="forum-stat">👁 1 view</span></div>
+      </div>
+      <div class="forum-actions"><span class="forum-tag" style="border-color:var(--gold);color:var(--gold);">New</span></div>
+    </div>`);
+  document.querySelector('.new-post-form input[type="text"]').value = '';
+  document.querySelector('.new-post-form textarea').value = '';
+  btn.textContent = '✓ Posted!';
+  setTimeout(() => btn.textContent = 'Post to Community →', 2000);
+}
+</script>
+<script src="js/api.js"></script>
+</body>
+</html>

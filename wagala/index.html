@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAGALA ESTATE — Dream, Invest & Live Comfortable</title>
+  <meta name="description" content="Wagala Estate — Premium real estate listings, guest houses, land documentation, and housing services in Cameroon. Dream, invest & live comfortable." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content container">
+    <p class="hero-eyebrow">Yaoundé, Cameroon's Premier Estate Agency</p>
+    <h1 class="hero-title">
+      Find Your<br>
+      <em>Perfect Home</em>
+    </h1>
+    <p class="hero-motto">"Dream, invest, &amp; live comfortable"</p>
+    <div class="hero-actions">
+      <a href="listings.html" class="btn btn-gold">Explore Properties ›</a>
+      <a href="about.html" class="btn btn-outline">About Wagala</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" id="liveCount">—</div>
+        <div class="hero-stat-label">Listings live now</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">1,800+</div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SEARCH BAR ==================== -->
+<div class="search-bar-section">
+  <div class="search-bar-inner">
+    <div>
+      <label class="search-label">Location</label>
+      <input class="search-input" type="text" placeholder="e.g. Bastos, Mvan, Omnisports…" />
+    </div>
+    <div>
+      <label class="search-label">Property Type</label>
+      <select class="search-input">
+        <option value="">All Types</option>
+        <option>House for Rent</option>
+        <option>Guest House / Hotel</option>
+        <option>Villa</option>
+        <option>Studio / Apartment</option>
+      </select>
+    </div>
+    <div>
+      <label class="search-label">Price Range</label>
+      <select class="search-input">
+        <option value="">Any Price</option>
+        <option>Under 50,000 FCFA/mo</option>
+        <option>50k – 150k FCFA/mo</option>
+        <option>150k – 300k FCFA/mo</option>
+        <option>300k+ FCFA/mo</option>
+      </select>
+    </div>
+    <a href="listings.html" class="btn btn-gold" id="heroSearchBtn" style="height:48px; white-space:nowrap;">
+      🔍 Search
+    </a>
+  </div>
+</div>
+
+<!-- ==================== FEATURES ==================== -->
+<section class="features-section">
+  <div class="container">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Everything You Need<br>In One <span>Platform</span></h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">🏠</div>
+        <h3>Premium Listings</h3>
+        <p>Verified properties with multiple photo views — front, back, top, and interior rooms for full transparency.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">📅</div>
+        <h3>Easy Booking</h3>
+        <p>Reserve your viewing slot online in minutes. Our team confirms and accompanies you to every property visit.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">📑</div>
+        <h3>Legal Documentation</h3>
+        <p>Full support for land titles, dossier technique, immatriculation, BTP, mutations, and land sales.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">💡</div>
+        <h3>Housing Services</h3>
+        <p>Lighting, electrical connections, and utility setup handled by our certified professional partners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LISTINGS PREVIEW ==================== -->
+<section class="listings-section">
+  <div class="container">
+    <p class="section-label">Featured Properties</p>
+    <h2 class="section-title">Hand-Picked <span>Listings</span></h2>
+    <div class="listings-tabs">
+      <button class="listing-tab active" onclick="switchTab(this,'all')">All Properties</button>
+      <button class="listing-tab" onclick="switchTab(this,'rent')">Houses for Rent</button>
+      <button class="listing-tab" onclick="switchTab(this,'hotel')">Guest Houses</button>
+    </div>
+    <div class="lgrid" id="homeListings" aria-live="polite"></div>
+    <div class="listings-cta">
+      <a href="listings.html" class="btn btn-outline-gold">View All Properties ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ROI CALCULATOR ==================== -->
+<section class="calculator-section">
+  <div class="container">
+    <div class="calculator-inner">
+      <div>
+        <p class="section-label">Investment Tool</p>
+        <h2 class="section-title">Real Estate<br><span>ROI Calculator</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">Estimate your potential returns before committing to a property. Enter your figures to see projected annual yield and return on investment.</p>
+        <p style="font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--gold);">"The best investment you can make is in real estate that works for you."</p>
+      </div>
+      <div class="calculator-box">
+        <h3 style="font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;font-weight:600;">Enter Property Details</h3>
+        <div class="calc-row">
+          <label>Property Price (FCFA)</label>
+          <input type="number" id="propPrice" value="15000000" oninput="calcROI()" />
+        </div>
+        <div class="calc-row">
+          <label>Monthly Rent Income</label>
+          <input type="number" id="rentIncome" value="180000" oninput="calcROI()" />
+        </div>
+        <div class="calc-row">
+          <label>Monthly Expenses</label>
+          <input type="number" id="expenses" value="25000" oninput="calcROI()" />
+        </div>
+        <div class="calc-row">
+          <label>Vacancy Rate (%)</label>
+          <input type="number" id="vacancy" value="5" oninput="calcROI()" />
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-label">Annual Return on Investment</div>
+          <div class="calc-result-value" id="roiResult">11.5%</div>
+          <div class="calc-result-sub" id="roiSub">Net annual income: 1,740,000 FCFA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== LAND FOR SALE PREVIEW ==================== -->
+<section style="padding:var(--section-pad) 0;background:var(--charcoal);">
+  <div class="container">
+    <p class="section-label">Investment Opportunity</p>
+    <h2 class="section-title">Land for Sale <span>in Yaoundé</span></h2>
+    <p class="section-subtitle">Prime land plots with verified titles — from residential to commercial. Invest in Cameroon's fastest-growing real estate asset.</p>
+
+    <div class="lgrid" id="homeLand" style="margin-top:2.5rem;" aria-live="polite"></div>
+    <div style="text-align:center;margin-top:2.5rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="land-for-sale.html" class="btn btn-outline-gold">View All Land Plots →</a>
+      <a href="land-for-sale.html#list" class="btn btn-gold">List Your Land</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES PREVIEW ==================== -->
+<section class="services-section">
+  <div class="container">
+    <p class="section-label">Our Services</p>
+    <h2 class="section-title">Beyond <span>Listings</span></h2>
+    <p class="section-subtitle">From legal documentation to utility connections — we accompany you at every step of your real estate journey.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📜</div>
+        <h3>Land Title & Documentation</h3>
+        <p>Complete assistance with dossier technique, land immatriculation, BTP, conseil juridique, mutation par décès, and land sale documentation.</p>
+        <a href="services.html" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>Electricity & Lighting</h3>
+        <p>Full electrical connection, lighting installation, and AES/ENEO subscription setup handled by certified technicians.</p>
+        <a href="services.html" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏨</div>
+        <h3>Guest Houses & Hotels</h3>
+        <p>Curated short-stay and hotel accommodations for visitors, expats, and business travellers across Yaoundé.</p>
+        <a href="listings.html" class="service-link">Browse stays →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Property Viewing</h3>
+        <p>Book a guided visit with our agents at your preferred time slot. We confirm, remind, and accompany you professionally.</p>
+        <a href="booking.html" class="service-link">Book a visit →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <h3>Eco-Friendly Homes</h3>
+        <p>We spotlight energy-efficient and green-certified properties, supporting Cameroon's sustainable development goals.</p>
+        <a href="listings.html" class="service-link">Explore →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔒</div>
+        <h3>Owner Registration</h3>
+        <p>Property owners register, upload listings and pay a commission. Our team verifies and publishes your property to thousands of visitors.</p>
+        <a href="contact.html" class="service-link">Register property →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="testimonials-section">
+  <div class="container">
+    <p class="section-label">Client Stories</p>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">What Our <span>Clients Say</span></h2>
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Wagala Estate found me my dream apartment in Bastos within two weeks. The booking process was seamless and the team was extremely professional throughout."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://i.pravatar.cc/80?img=11" alt="Client" />
+          <div>
+            <div class="testimonial-name">Nkemdirim Akachi</div>
+            <div class="testimonial-role">Software Engineer, Yaoundé</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The documentation service for my land title was handled perfectly. I didn't have to worry about a single form — Wagala took care of everything."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://i.pravatar.cc/80?img=25" alt="Client" />
+          <div>
+            <div class="testimonial-name">Marie-Claire Essama</div>
+            <div class="testimonial-role">Business Owner, Douala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a property owner, listing with Wagala Estate was the best decision I made. My house was booked within days of going live on their platform."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://i.pravatar.cc/80?img=53" alt="Client" />
+          <div>
+            <div class="testimonial-name">Jean-Paul Mbarga</div>
+            <div class="testimonial-role">Property Owner, Yaoundé</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The ROI calculator on their website helped me make the right investment decision. I now own two rental properties generating steady income."</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://i.pravatar.cc/80?img=47" alt="Client" />
+          <div>
+            <div class="testimonial-name">Dr. Solange Kenfack</div>
+            <div class="testimonial-role">Medical Doctor & Investor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BLOG ==================== -->
+<section class="blog-section">
+  <div class="container">
+    <p class="section-label">Insights & Tips</p>
+    <h2 class="section-title">Real Estate <span>Knowledge</span></h2>
+    <div class="blog-grid">
+      <div class="blog-card featured">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Blog post" loading="lazy" />
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-cat">Market Trends</p>
+          <h3>Yaoundé Real Estate 2025: Where Are Prices Headed?</h3>
+          <p class="blog-excerpt">A deep analysis of Yaoundé's housing market, neighbourhoods to watch, and what smart investors are doing right now to maximise returns.</p>
+          <p class="blog-meta">June 12, 2025 · 8 min read</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="Investment tips" loading="lazy" />
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-cat">Investment</p>
+          <h3>5 Steps to Your First Rental Property in Cameroon</h3>
+          <p class="blog-meta">May 28, 2025 · 5 min read</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&q=80" alt="Legal tips" loading="lazy" />
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-cat">Legal</p>
+          <h3>Land Title Process Explained Step by Step</h3>
+          <p class="blog-meta">May 5, 2025 · 6 min read</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label" style="justify-content:center;">Get Started Today</p>
+    <h2 class="section-title">Ready to Find Your<br><span>Dream Property?</span></h2>
+    <p class="section-subtitle" style="margin:0 auto 2.5rem; text-align:center;">Join over 1,800 satisfied clients who found their perfect home through Wagala Estate. Your journey starts with a single click.</p>
+    <div class="cta-actions">
+      <a href="listings.html" class="btn btn-gold">Browse Listings ›</a>
+      <a href="booking.html" class="btn btn-outline">Book a Viewing</a>
+      <a href="contact.html" class="btn btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div>
+        <div class="footer-brand-tag">Estate · Cameroon</div>
+        <p class="footer-desc">Yaoundé's trusted real estate agency connecting property owners with quality tenants since 2012. We make the process simple, transparent, and professional.</p>
+        <p class="footer-motto">"Dream, invest, &amp; live comfortable"</p>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="listings.html">Houses for Rent</a></li>
+          <li><a href="listings.html">Guest Houses</a></li>
+          <li><a href="listings.html">Hotels</a></li>
+          <li><a href="listings.html">Studios</a></li>
+          <li><a href="listings.html">Villas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Land Title</a></li>
+          <li><a href="services.html">Documentation</a></li>
+          <li><a href="services.html">Electricity Setup</a></li>
+          <li><a href="services.html">Property Viewing</a></li>
+          <li><a href="services.html">Investment Advice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <div>+(237) 650-142-377<br>+(237) 654-766-742</div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <div>Yaoundé, Cameroon</div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📧</span>
+          <div>info@wagalaestate.cm</div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">🕐</span>
+          <div>Mon–Fri: 8h–18h<br>Sat: 9h–15h</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wagala Estate. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="WhatsApp">💬</a>
+        <a href="#" title="Instagram">📷</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== CHATBOT ==================== -->
+<div class="chat-bubble">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">🏠</div>
+      <div class="chat-header-info">
+        <strong>Wagala Assistant</strong>
+        <span>Online · Usually replies instantly</span>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">👋 Welcome to Wagala Estate! How can I help you today?</div>
+      <div class="chat-msg bot">I can help you find a property, book a visit, or answer questions about our services.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="chat-send-btn" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Chat with us">💬</button>
+</div>
+
+<script>
+/* Navigation scroll effect */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Mobile menu */
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* Listing tabs */
+function switchTab(el, type) {
+  document.querySelectorAll('.listing-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ROI Calculator */
+function calcROI() {
+  const price = parseFloat(document.getElementById('propPrice').value) || 0;
+  const rent  = parseFloat(document.getElementById('rentIncome').value) || 0;
+  const exp   = parseFloat(document.getElementById('expenses').value)  || 0;
+  const vac   = parseFloat(document.getElementById('vacancy').value)   || 0;
+
+  const effectiveRent = rent * (1 - vac / 100) * 12;
+  const annualExp     = exp * 12;
+  const netIncome     = effectiveRent - annualExp;
+  const roi           = price > 0 ? (netIncome / price) * 100 : 0;
+
+  document.getElementById('roiResult').textContent = roi.toFixed(1) + '%';
+  document.getElementById('roiSub').textContent =
+    'Net annual income: ' + Math.round(netIncome).toLocaleString() + ' FCFA';
+}
+
+/* Chatbot */
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+const botReplies = [
+  "Great question! Please call us at +(237) 650-142-377 for detailed information.",
+  "I can arrange a viewing for you! Please visit our Booking page.",
+  "We have properties in Bastos, Biyem-Assi, Omnisports, Mvan, and more neighborhoods.",
+  "Our visiting fee is 5,000 FCFA, which covers agent accompaniment and full property tour.",
+  "Documentation services include land titles, BTP, dossier technique, and more. Visit our Services page for details.",
+];
+let botIdx = 0;
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msgs = document.getElementById('chatMessages');
+  const text = input.value.trim();
+  if (!text) return;
+
+  msgs.innerHTML += `<div class="chat-msg user">${text}</div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    msgs.innerHTML += `<div class="chat-msg bot">${botReplies[botIdx % botReplies.length]}</div>`;
+    botIdx++;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 800);
+}
+
+/* Save property toggle */
+document.querySelectorAll('.property-save').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+    btn.style.color = btn.textContent === '♥' ? 'var(--gold)' : '';
+  });
+});
+
+/* Animate stats on scroll */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.feature-item, .service-card').forEach(el => observer.observe(el));
+</script>
+
+<script src="js/api.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

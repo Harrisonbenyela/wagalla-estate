@@ -1,0 +1,583 @@
+/* ==========================================
+   WAGALA ESTATE — Booking Page Styles
+   ========================================== */
+
+.booking-page {
+  padding: var(--section-pad) 0;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ---- STEPS ---- */
+.booking-steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.booking-step {
+  padding: 14px 28px 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.booking-step::after {
+  content: '→';
+  color: var(--border);
+  margin-left: 10px;
+  font-size: 0.9rem;
+}
+
+.booking-step:last-child::after { display: none; }
+
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.booking-step.active { color: var(--gold); }
+
+.booking-step.active .step-num {
+  background: var(--gold);
+  color: var(--dark);
+  border-color: var(--gold);
+}
+
+.booking-step.done { color: var(--ivory); }
+
+.booking-step.done .step-num {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---- CALENDAR ---- */
+.calendar-widget {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.cal-nav-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: none;
+  color: var(--ivory);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.cal-nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.cal-month-year {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-day-header {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--ivory);
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.cal-day:hover { border-color: var(--gold); color: var(--gold); }
+
+.cal-day.empty { color: transparent; pointer-events: none; }
+
+.cal-day.unavailable {
+  color: var(--muted);
+  opacity: 0.4;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+.cal-day.available { color: var(--ivory); }
+
+.cal-day.selected {
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.cal-day.today { border-color: rgba(201,168,76,0.4); color: var(--gold); }
+
+/* ---- TIME SLOTS ---- */
+.time-slots-section { margin-bottom: 1.5rem; }
+
+.time-slots-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.time-slot {
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: var(--transition);
+  background: none;
+  font-family: var(--font-body);
+}
+
+.time-slot:hover, .time-slot.selected {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+
+.time-slot.booked {
+  color: var(--muted);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---- BOOKING FORM ---- */
+.booking-form-card {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+.booking-form-title {
+  font-size: 1.2rem;
+  color: var(--ivory);
+  margin-bottom: 1.5rem;
+}
+
+/* ---- BOOKING SUMMARY ---- */
+.booking-summary {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.summary-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-property {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-prop-img {
+  width: 70px; height: 55px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.summary-prop-name {
+  font-size: 0.9rem;
+  color: var(--ivory);
+  margin-bottom: 0.2rem;
+}
+
+.summary-prop-loc {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  padding: 8px 0;
+}
+
+.summary-row:last-of-type {
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  font-weight: 600;
+}
+
+.summary-label { color: var(--muted); }
+.summary-value { color: var(--ivory); }
+.summary-total { color: var(--gold); font-family: var(--font-display); font-size: 1.2rem; }
+
+.payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.payment-method {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: var(--transition);
+  background: none;
+  font-family: var(--font-body);
+}
+
+.payment-method.selected, .payment-method:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .booking-grid { grid-template-columns: 1fr; }
+  .booking-summary { position: static; }
+}
+
+/* ==========================================
+   WAGALA ESTATE — Services Page Styles
+   ========================================== */
+
+.services-page-hero-content {
+  text-align: center;
+}
+
+.services-categories {
+  padding: var(--section-pad) 0;
+}
+
+.services-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.services-cat-card {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.services-cat-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: var(--shadow-card);
+}
+
+.services-cat-header {
+  padding: 32px;
+  background: linear-gradient(135deg, var(--mid), var(--charcoal));
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.services-cat-icon { font-size: 2.5rem; }
+
+.services-cat-header h2 {
+  font-size: 1.3rem;
+  color: var(--ivory);
+}
+
+.services-cat-header p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.services-list { padding: 24px 32px; }
+
+.service-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.service-list-item:last-child { border-bottom: none; }
+
+.service-list-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.service-list-content h4 {
+  font-size: 0.95rem;
+  color: var(--ivory);
+  margin-bottom: 0.2rem;
+}
+
+.service-list-content p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .services-cat-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- PROCESS ---- */
+.process-section {
+  padding: var(--section-pad) 0;
+  background: var(--charcoal);
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent 50%, var(--gold));
+  opacity: 0.25;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.process-step-num {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--mid);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 auto 1.2rem;
+}
+
+.process-step h4 {
+  font-size: 0.95rem;
+  color: var(--ivory);
+  margin-bottom: 0.4rem;
+}
+
+.process-step p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .process-steps::before { display: none; }
+}
+
+/* ==========================================
+   WAGALA ESTATE — Contact Page Styles
+   ========================================== */
+
+.contact-page {
+  padding: var(--section-pad) 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-info-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 22px;
+  transition: border-color var(--transition);
+}
+
+.contact-info-card:hover { border-color: rgba(201,168,76,0.4); }
+
+.contact-info-icon {
+  font-size: 1.5rem;
+  width: 46px; height: 46px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.contact-info-value {
+  font-size: 0.95rem;
+  color: var(--ivory);
+  line-height: 1.5;
+}
+
+.contact-info-value a { color: var(--gold); }
+
+.contact-form-card {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.contact-form-title {
+  font-size: 1.4rem;
+  color: var(--ivory);
+  margin-bottom: 0.4rem;
+}
+
+.contact-form-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 1.8rem;
+}
+
+.map-placeholder {
+  background: var(--mid);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 2rem;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+.map-placeholder p {
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+}
+
+.map-placeholder span {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-form-card { position: static; }
+}

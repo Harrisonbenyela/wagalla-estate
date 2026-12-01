@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register — WAGALLA ESTATE</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .auth-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 40px) 20px 60px;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        var(--dark);
+    }
+
+    .auth-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 480px;
+      padding: 44px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-logo img {
+      height: 72px;
+      width: auto;
+      margin: 0 auto 0.5rem;
+    }
+
+    .auth-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .auth-logo-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.8rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: var(--font-body);
+    }
+
+    .auth-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+
+    .auth-title {
+      font-size: 1.4rem;
+      color: var(--ivory);
+      margin-bottom: 0.3rem;
+    }
+
+    .auth-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .role-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+      background: none;
+      font-family: var(--font-body);
+    }
+
+    .role-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 1.2rem;
+    }
+
+    .auth-divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 1.2rem 0;
+      position: relative;
+    }
+
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-divider::before { left: 0; }
+    .auth-divider::after  { right: 0; }
+
+    .auth-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.2rem;
+    }
+
+    .auth-footer a { color: var(--gold); }
+
+    .auth-error {
+      background: rgba(90,30,30,0.4);
+      border: 1px solid rgba(232,123,123,0.3);
+      border-radius: 2px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #E87B7B;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .auth-error.show { display: block; }
+
+    .agreement-box-mini {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .agreement-box-mini strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH SECTION -->
+<div class="auth-section">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" />
+      <div class="auth-logo-name">WAGALLA ESTATE</div>
+      <div class="auth-logo-tag">Dream, Invest, &amp; Live Comfortable</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login', this)">Login</button>
+      <button class="auth-tab" onclick="switchTab('register', this)">Create Account</button>
+    </div>
+
+    <!-- Error -->
+    <div class="auth-error" id="authError"></div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form active" id="formLogin">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Sign in to manage your bookings, listings and saved properties.</p>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.cm" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Your password" />
+      </div>
+
+      <button class="btn btn-gold auth-submit" id="loginBtn" onclick="doLogin()">
+        Sign In →
+      </button>
+
+      <div class="auth-footer" style="margin-top:1rem;">
+        <a href="#" onclick="switchTab('register', document.querySelectorAll('.auth-tab')[1])">Don't have an account? Register</a>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="formRegister">
+      <h2 class="auth-title">Create your account</h2>
+      <p class="auth-subtitle">Join Wagalla Estate to book viewings, save listings, or list your property.</p>
+
+      <!-- Role selector -->
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem;">I am a:</label>
+        <div class="role-selector">
+          <button class="role-btn active" id="roleCustomer" onclick="selectRole('customer')">🏠 Renter / Buyer</button>
+          <button class="role-btn" id="roleOwner" onclick="selectRole('owner')">🏢 Property Owner</button>
+        </div>
+      </div>
+
+      <!-- Owner agreement -->
+      <div class="agreement-box-mini" id="ownerAgreement" style="display:none;">
+        By registering as an owner you agree that:<br>
+        <strong>Houses:</strong> First month's rent is paid to Wagalla Estate as commission.<br>
+        <strong>Land:</strong> 10% of the sale price is paid to Wagalla Estate upon completion.<br>
+        <strong>Privacy:</strong> Your contact details are never shared publicly — admin only.
+      </div>
+
+      <div class="grid-2" style="gap:1rem;">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="regFirstName" placeholder="Jean-Paul" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="regLastName" placeholder="Mbarga" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="you@example.cm" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="regPhone" placeholder="+(237) 6XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label>Password <span style="color:var(--muted);font-size:.7rem;">(min. 8 characters)</span></label>
+        <input type="password" id="regPassword" placeholder="Create a secure password" />
+      </div>
+
+      <label class="filter-checkbox" id="termsRow" style="display:none;margin-bottom:1rem;">
+        <input type="checkbox" id="agreedTerms" style="accent-color:var(--gold);width:15px;height:15px;" />
+        <span style="font-size:.82rem;color:var(--muted);">I accept the <strong style="color:var(--gold);">Wagalla Estate Owner Agreement</strong> including the commission terms above.</span>
+      </label>
+
+      <button class="btn btn-gold auth-submit" id="registerBtn" onclick="doRegister()">
+        Create Account →
+      </button>
+
+      <div class="auth-footer">
+        <a href="#" onclick="switchTab('login', document.querySelectorAll('.auth-tab')[0])">Already have an account? Sign in</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+let selectedRole = 'customer';
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('form' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  document.getElementById('authError').classList.remove('show');
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('roleCustomer').classList.toggle('active', role === 'customer');
+  document.getElementById('roleOwner').classList.toggle('active', role === 'owner');
+  document.getElementById('ownerAgreement').style.display = role === 'owner' ? 'block' : 'none';
+  document.getElementById('termsRow').style.display = role === 'owner' ? 'flex' : 'none';
+}
+
+function showError(msg) {
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email || !password) return showError('Please enter your email and password.');
+
+  btn.textContent = 'Signing in...';
+  btn.disabled = true;
+
+  const res = await API.auth.login(email, password);
+  btn.textContent = 'Sign In →';
+  btn.disabled = false;
+
+  if (!res.success) return showError(res.message);
+
+  API.showNotification(`Welcome back, ${res.data.user.first_name}! ✅`);
+
+  // Redirect based on role
+  const role = res.data.user.role;
+  setTimeout(() => {
+    if (role === 'admin') window.location.href = 'dashboard.html';
+    else window.location.href = 'index.html';
+  }, 800);
+}
+
+async function doRegister() {
+  const btn = document.getElementById('registerBtn');
+
+  if (selectedRole === 'owner' && !document.getElementById('agreedTerms').checked) {
+    return showError('You must accept the Owner Agreement to register as a property owner.');
+  }
+
+  const data = {
+    first_name:   document.getElementById('regFirstName').value.trim(),
+    last_name:    document.getElementById('regLastName').value.trim(),
+    email:        document.getElementById('regEmail').value.trim(),
+    phone:        document.getElementById('regPhone').value.trim(),
+    password:     document.getElementById('regPassword').value,
+    role:         selectedRole,
+    agreed_terms: selectedRole === 'owner' ? document.getElementById('agreedTerms').checked : false,
+  };
+
+  if (!data.first_name || !data.last_name || !data.email || !data.phone || !data.password)
+    return showError('Please fill in all required fields.');
+  if (data.password.length < 8)
+    return showError('Password must be at least 8 characters.');
+
+  btn.textContent = 'Creating account...';
+  btn.disabled = true;
+
+  const res = await API.auth.register(data);
+  btn.textContent = 'Create Account →';
+  btn.disabled = false;
+
+  if (!res.success) return showError(res.message);
+
+  API.showNotification(`Account created! Welcome, ${res.data.user.first_name}! 🎉`);
+
+  setTimeout(() => {
+    if (res.data.user.role === 'owner') window.location.href = 'register-property.html';
+    else window.location.href = 'index.html';
+  }, 1000);
+}
+
+// Check if already logged in
+if (API.auth.isLoggedIn()) {
+  window.location.href = API.auth.isAdmin() ? 'dashboard.html' : 'index.html';
+}
+
+// Support ?tab=register in URL
+if (new URLSearchParams(window.location.search).get('tab') === 'register') {
+  switchTab('register', document.querySelectorAll('.auth-tab')[1]);
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('formLogin').classList.contains('active')) doLogin();
+    else doRegister();
+  }
+});
+</script>
+</body>
+</html>

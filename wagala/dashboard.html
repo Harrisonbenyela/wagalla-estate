@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — WAGALA ESTATE</title>
+  <meta name="description" content="Wagala Estate owner and admin dashboard — manage listings, bookings, commissions and analytics." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="sidebar-logo-name">WAGALA</span>
+    <span class="sidebar-logo-tag">Estate · Dashboard</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="#" class="sidebar-link active" onclick="showPanel('overview',this)">
+      <span class="sidebar-icon">📊</span> Overview
+    </a>
+    <a href="#" class="sidebar-link" onclick="showPanel('listings',this)">
+      <span class="sidebar-icon">🏠</span> My Listings
+    </a>
+    <a href="#" class="sidebar-link" onclick="showPanel('bookings',this)">
+      <span class="sidebar-icon">📅</span> Bookings
+      <span class="sidebar-badge">3</span>
+    </a>
+    <a href="#" class="sidebar-link" onclick="showPanel('inquiries',this)">
+      <span class="sidebar-icon">💬</span> Inquiries
+      <span class="sidebar-badge">5</span>
+    </a>
+
+    <div class="sidebar-section-label" style="margin-top:1.5rem;">Finance</div>
+    <a href="#" class="sidebar-link" onclick="showPanel('commissions',this)">
+      <span class="sidebar-icon">💰</span> Commissions
+    </a>
+    <a href="#" class="sidebar-link" onclick="showPanel('revenue',this)">
+      <span class="sidebar-icon">📈</span> Revenue
+    </a>
+
+    <div class="sidebar-section-label" style="margin-top:1.5rem;">Settings</div>
+    <a href="#" class="sidebar-link" onclick="showPanel('profile',this)">
+      <span class="sidebar-icon">👤</span> My Profile
+    </a>
+    <a href="#" class="sidebar-link" onclick="showPanel('settings',this)">
+      <span class="sidebar-icon">⚙️</span> Settings
+    </a>
+    <a href="index.html" class="sidebar-link" style="margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem;">
+      <span class="sidebar-icon">↩</span> Back to Site
+    </a>
+  </nav>
+</aside>
+
+<!-- ==================== MAIN ==================== -->
+<div class="dashboard-main">
+
+  <!-- Top bar -->
+  <header class="dash-topbar">
+    <div class="dash-topbar-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 class="dash-page-title" id="dashPageTitle">Overview</h1>
+    </div>
+    <div class="dash-topbar-right">
+      <button class="btn btn-gold" style="padding:9px 20px;font-size:.75rem;" onclick="window.location='register-property.html'">+ Add Listing</button>
+      <div class="dash-user">
+        <img class="dash-avatar" src="https://i.pravatar.cc/80?img=11" alt="User" />
+        <div>
+          <div class="dash-user-name">Jean-Paul Mbarga</div>
+          <div class="dash-user-role">Property Owner</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PANEL: OVERVIEW ==================== -->
+  <div class="dash-panel" id="panel-overview">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">🏠</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Active Listings</div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-delta positive">+1 this month</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📅</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Pending Bookings</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-delta">Awaiting confirmation</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">👁</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Total Views</div>
+          <div class="kpi-value">1,248</div>
+          <div class="kpi-delta positive">+18% vs last month</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Monthly Revenue</div>
+          <div class="kpi-value">405,000</div>
+          <div class="kpi-delta positive">FCFA · +5%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="dash-row">
+      <!-- Views chart -->
+      <div class="dash-card wide">
+        <div class="dash-card-header">
+          <h3>Property Views — Last 6 Months</h3>
+          <select class="sort-select" style="padding:6px 12px;font-size:.75rem;">
+            <option>All Properties</option>
+            <option>Villa Bastos</option>
+            <option>Studio Omnisports</option>
+          </select>
+        </div>
+        <div class="chart-bars" id="viewsChart"></div>
+        <div class="chart-months" id="chartMonths"></div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="dash-card narrow">
+        <div class="dash-card-header"><h3>Listing Performance</h3></div>
+        <div class="perf-list">
+          <div class="perf-item">
+            <div class="perf-info">
+              <div class="perf-name">Modern Villa, Bastos</div>
+              <div class="perf-sub">180,000 FCFA/mo</div>
+            </div>
+            <div class="perf-right">
+              <div class="perf-views">312 views</div>
+              <span class="badge badge-green">Active</span>
+            </div>
+          </div>
+          <div class="perf-item">
+            <div class="perf-info">
+              <div class="perf-name">Studio, Omnisports</div>
+              <div class="perf-sub">45,000 FCFA/mo</div>
+            </div>
+            <div class="perf-right">
+              <div class="perf-views">198 views</div>
+              <span class="badge badge-green">Active</span>
+            </div>
+          </div>
+          <div class="perf-item">
+            <div class="perf-info">
+              <div class="perf-name">Duplex, Mvog-Ada</div>
+              <div class="perf-sub">130,000 FCFA/mo</div>
+            </div>
+            <div class="perf-right">
+              <div class="perf-views">422 views</div>
+              <span class="badge badge-gold">Featured</span>
+            </div>
+          </div>
+          <div class="perf-item">
+            <div class="perf-info">
+              <div class="perf-name">Family Home, Mendong</div>
+              <div class="perf-sub">75,000 FCFA/mo</div>
+            </div>
+            <div class="perf-right">
+              <div class="perf-views">316 views</div>
+              <span class="badge badge-blue">Under Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent bookings table -->
+    <div class="dash-card" style="margin-top:1.5rem;">
+      <div class="dash-card-header">
+        <h3>Recent Bookings</h3>
+        <a href="#" onclick="showPanel('bookings',null)" style="font-size:.78rem;color:var(--gold);">View all →</a>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>Client</th>
+              <th>Property</th>
+              <th>Date & Time</th>
+              <th>Fee Paid</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-gold">#WGE-8847</td>
+              <td>Amina Bello</td>
+              <td>Villa Bastos</td>
+              <td>Jan 22, 2025 · 10:00 AM</td>
+              <td>5,000 FCFA ✓</td>
+              <td><span class="badge badge-gold">Pending</span></td>
+              <td><button class="dash-action-btn" onclick="confirmBooking(this)">Confirm</button></td>
+            </tr>
+            <tr>
+              <td class="text-gold">#WGE-8846</td>
+              <td>Rodrigue Fofana</td>
+              <td>Studio Omnisports</td>
+              <td>Jan 21, 2025 · 02:00 PM</td>
+              <td>5,000 FCFA ✓</td>
+              <td><span class="badge badge-green">Confirmed</span></td>
+              <td><button class="dash-action-btn" style="opacity:.5;" disabled>Done</button></td>
+            </tr>
+            <tr>
+              <td class="text-gold">#WGE-8845</td>
+              <td>Grace Mbeki</td>
+              <td>Duplex Mvog-Ada</td>
+              <td>Jan 20, 2025 · 09:00 AM</td>
+              <td>5,000 FCFA ✓</td>
+              <td><span class="badge badge-gold">Pending</span></td>
+              <td><button class="dash-action-btn" onclick="confirmBooking(this)">Confirm</button></td>
+            </tr>
+            <tr>
+              <td class="text-gold">#WGE-8844</td>
+              <td>Pierre Atangana</td>
+              <td>Family Home, Mendong</td>
+              <td>Jan 19, 2025 · 03:00 PM</td>
+              <td>5,000 FCFA ✓</td>
+              <td><span class="badge badge-red">Cancelled</span></td>
+              <td><button class="dash-action-btn" style="opacity:.5;" disabled>—</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end overview panel -->
+
+  <!-- ==================== PANEL: LISTINGS ==================== -->
+  <div class="dash-panel" id="panel-listings" style="display:none;">
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <h3>My Property Listings</h3>
+        <button class="btn btn-gold" style="padding:9px 20px;font-size:.75rem;" onclick="window.location='register-property.html'">+ Add New Listing</button>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr><th>Property</th><th>Type</th><th>Price</th><th>Views</th><th>Bookings</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=80&q=60" style="width:50px;height:38px;object-fit:cover;border-radius:2px;" alt="" />
+                  <span>Modern 4-Bedroom Villa, Bastos</span>
+                </div>
+              </td>
+              <td>House for Rent</td>
+              <td class="text-gold">180,000 FCFA/mo</td>
+              <td>312</td>
+              <td>2</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td>
+                <div style="display:flex;gap:.4rem;">
+                  <button class="dash-action-btn">Edit</button>
+                  <button class="dash-action-btn" style="border-color:var(--border);color:var(--muted);">Pause</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=80&q=60" style="width:50px;height:38px;object-fit:cover;border-radius:2px;" alt="" />
+                  <span>Modern Studio Apartment, Omnisports</span>
+                </div>
+              </td>
+              <td>Studio</td>
+              <td class="text-gold">45,000 FCFA/mo</td>
+              <td>198</td>
+              <td>1</td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td>
+                <div style="display:flex;gap:.4rem;">
+                  <button class="dash-action-btn">Edit</button>
+                  <button class="dash-action-btn" style="border-color:var(--border);color:var(--muted);">Pause</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=80&q=60" style="width:50px;height:38px;object-fit:cover;border-radius:2px;" alt="" />
+                  <span>Duplex with Terrace, Mvog-Ada</span>
+                </div>
+              </td>
+              <td>Duplex</td>
+              <td class="text-gold">130,000 FCFA/mo</td>
+              <td>422</td>
+              <td>3</td>
+              <td><span class="badge badge-gold">Featured</span></td>
+              <td>
+                <div style="display:flex;gap:.4rem;">
+                  <button class="dash-action-btn">Edit</button>
+                  <button class="dash-action-btn" style="border-color:var(--border);color:var(--muted);">Pause</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=80&q=60" style="width:50px;height:38px;object-fit:cover;border-radius:2px;" alt="" />
+                  <span>Bright 2-Bedroom House, Mendong</span>
+                </div>
+              </td>
+              <td>House for Rent</td>
+              <td class="text-gold">75,000 FCFA/mo</td>
+              <td>316</td>
+              <td>0</td>
+              <td><span class="badge badge-blue">Under Review</span></td>
+              <td>
+                <div style="display:flex;gap:.4rem;">
+                  <button class="dash-action-btn">Edit</button>
+                  <button class="dash-action-btn" style="border-color:#5A1E1E;color:#E87B7B;">Remove</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: BOOKINGS ==================== -->
+  <div class="dash-panel" id="panel-bookings" style="display:none;">
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem;">
+      <div class="kpi-card"><div class="kpi-icon">⏳</div><div class="kpi-body"><div class="kpi-label">Pending</div><div class="kpi-value">3</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-body"><div class="kpi-label">Confirmed</div><div class="kpi-value">18</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-body"><div class="kpi-label">Fees Collected</div><div class="kpi-value">105,000 FCFA</div></div></div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>All Bookings</h3>
+        <select class="sort-select" style="padding:6px 12px;font-size:.75rem;">
+          <option>All Statuses</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option>
+        </select>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead><tr><th>Ref</th><th>Client</th><th>Phone</th><th>Property</th><th>Date</th><th>Time</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="bookingsTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: COMMISSIONS ==================== -->
+  <div class="dash-panel" id="panel-commissions" style="display:none;">
+    <div class="dash-card" style="margin-bottom:1.5rem;">
+      <div class="dash-card-header"><h3>Commission Structure</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1rem 0;">
+        <div style="text-align:center;padding:20px;background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:4px;">
+          <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);font-weight:700;">5%</div>
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;">Standard Listing</div>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem;">For houses &lt; 150,000 FCFA/mo</div>
+        </div>
+        <div style="text-align:center;padding:20px;background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:4px;">
+          <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);font-weight:700;">7%</div>
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;">Premium Listing</div>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem;">For houses ≥ 150,000 FCFA/mo</div>
+        </div>
+        <div style="text-align:center;padding:20px;background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:4px;">
+          <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);font-weight:700;">3%</div>
+          <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;">Guest Houses</div>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem;">Per night / short-stay</div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>Commission History</h3></div>
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead><tr><th>Date</th><th>Property</th><th>Rent Amount</th><th>Rate</th><th>Commission</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Jan 2025</td><td>Villa Bastos</td><td>180,000 FCFA</td><td>7%</td><td class="text-gold">12,600 FCFA</td><td><span class="badge badge-green">Paid</span></td></tr>
+            <tr><td>Jan 2025</td><td>Studio Omnisports</td><td>45,000 FCFA</td><td>5%</td><td class="text-gold">2,250 FCFA</td><td><span class="badge badge-green">Paid</span></td></tr>
+            <tr><td>Jan 2025</td><td>Duplex Mvog-Ada</td><td>130,000 FCFA</td><td>5%</td><td class="text-gold">6,500 FCFA</td><td><span class="badge badge-gold">Pending</span></td></tr>
+            <tr><td>Dec 2024</td><td>Villa Bastos</td><td>180,000 FCFA</td><td>7%</td><td class="text-gold">12,600 FCFA</td><td><span class="badge badge-green">Paid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: PROFILE ==================== -->
+  <div class="dash-panel" id="panel-profile" style="display:none;">
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:1.5rem;">
+      <div class="dash-card" style="text-align:center;padding:2rem;">
+        <img src="https://i.pravatar.cc/120?img=11" style="width:100px;height:100px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 1rem;" alt="Profile" />
+        <div style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);">Jean-Paul Mbarga</div>
+        <div style="font-size:.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;">Property Owner</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;">Member since January 2023</div>
+        <button class="btn btn-outline-gold" style="width:100%;font-size:.78rem;">Change Photo</button>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Profile Information</h3></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem;">
+          <div class="form-group"><label>First Name</label><input type="text" value="Jean-Paul" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" value="Mbarga" /></div>
+          <div class="form-group"><label>Email</label><input type="email" value="jeanpaul@example.cm" /></div>
+          <div class="form-group"><label>Phone</label><input type="tel" value="+(237) 677 123 456" /></div>
+          <div class="form-group"><label>City</label><input type="text" value="Yaoundé" /></div>
+          <div class="form-group"><label>Neighbourhood</label><input type="text" value="Bastos" /></div>
+          <div class="form-group" style="grid-column:span 2;"><label>Bio</label><textarea rows="3">Property owner and investor in Yaoundé since 2020. Managing 4 residential properties with Wagala Estate.</textarea></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem;">
+          <button class="btn btn-gold">Save Changes</button>
+          <button class="btn btn-outline">Change Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: REVENUE ==================== -->
+  <div class="dash-panel" id="panel-revenue" style="display:none;">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-icon">💵</div><div class="kpi-body"><div class="kpi-label">This Month</div><div class="kpi-value">405,000 FCFA</div><div class="kpi-delta positive">+5% vs last month</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon">📅</div><div class="kpi-body"><div class="kpi-label">This Year</div><div class="kpi-value">4,860,000 FCFA</div><div class="kpi-delta positive">+12% vs 2023</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon">🏦</div><div class="kpi-body"><div class="kpi-label">Total Commissions Paid</div><div class="kpi-value">267,300 FCFA</div><div class="kpi-delta">All time</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon">🎯</div><div class="kpi-body"><div class="kpi-label">Net Revenue</div><div class="kpi-value">4,592,700 FCFA</div><div class="kpi-delta positive">After commissions</div></div></div>
+    </div>
+    <div class="dash-card" style="margin-top:1.5rem;">
+      <div class="dash-card-header"><h3>Monthly Revenue — 2025</h3></div>
+      <div class="chart-bars" id="revenueChart"></div>
+      <div class="chart-months" id="revenueMonths"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: INQUIRIES ==================== -->
+  <div class="dash-panel" id="panel-inquiries" style="display:none;">
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>Client Inquiries</h3></div>
+      <div class="inquiries-list" id="inquiriesList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL: SETTINGS ==================== -->
+  <div class="dash-panel" id="panel-settings" style="display:none;">
+    <div class="dash-card">
+      <div class="dash-card-header"><h3>Notification Preferences</h3></div>
+      <div style="display:flex;flex-direction:column;gap:1rem;padding:.5rem 0;">
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ivory);">
+          Email on new booking
+          <input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ivory);">
+          SMS on new inquiry
+          <input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ivory);">
+          Monthly revenue report
+          <input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ivory);">
+          Commission reminders
+          <input type="checkbox" style="accent-color:var(--gold);width:16px;height:16px;" />
+        </label>
+      </div>
+      <button class="btn btn-gold" style="margin-top:1rem;">Save Preferences</button>
+    </div>
+  </div>
+
+</div><!-- end dashboard-main -->
+
+<script>
+/* Panel switching */
+function showPanel(name, link) {
+  document.querySelectorAll('.dash-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('panel-' + name).style.display = 'block';
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  if (link) link.classList.add('active');
+  const titles = {
+    overview:'Overview', listings:'My Listings', bookings:'Bookings',
+    commissions:'Commissions', revenue:'Revenue', profile:'My Profile',
+    settings:'Settings', inquiries:'Inquiries'
+  };
+  document.getElementById('dashPageTitle').textContent = titles[name] || name;
+  if (name === 'revenue') renderRevenueChart();
+}
+
+/* Sidebar toggle on mobile */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* Confirm booking */
+function confirmBooking(btn) {
+  const row = btn.closest('tr');
+  row.querySelector('.badge').className = 'badge badge-green';
+  row.querySelector('.badge').textContent = 'Confirmed';
+  btn.textContent = 'Done';
+  btn.disabled = true;
+  btn.style.opacity = '.5';
+}
+
+/* Generate views bar chart */
+const viewsData = [120, 210, 175, 310, 268, 312];
+const months6   = ['Aug','Sep','Oct','Nov','Dec','Jan'];
+const maxViews  = Math.max(...viewsData);
+
+function renderBarChart(containerId, monthsId, data, months, color='var(--gold)') {
+  const max = Math.max(...data);
+  document.getElementById(containerId).innerHTML = data.map((v,i) => `
+    <div class="bar-wrap">
+      <div class="bar-label">${v}</div>
+      <div class="bar" style="height:${(v/max)*100}%;background:${i === data.length-1 ? color : 'rgba(201,168,76,0.35)'}"></div>
+    </div>`).join('');
+  document.getElementById(monthsId).innerHTML = months.map(m => `<span>${m}</span>`).join('');
+}
+
+renderBarChart('viewsChart','chartMonths', viewsData, months6);
+
+function renderRevenueChart() {
+  const rev = [280000,310000,295000,360000,380000,405000];
+  const mon = ['Aug','Sep','Oct','Nov','Dec','Jan'];
+  renderBarChart('revenueChart','revenueMonths', rev, mon);
+}
+
+/* Populate bookings table */
+const bookings = [
+  {ref:'#WGE-8847',client:'Amina Bello',phone:'650 123 456',property:'Villa Bastos',date:'Jan 22',time:'10:00 AM',fee:'5,000 ✓',status:'Pending'},
+  {ref:'#WGE-8846',client:'Rodrigue Fofana',phone:'677 234 567',property:'Studio Omnisports',date:'Jan 21',time:'02:00 PM',fee:'5,000 ✓',status:'Confirmed'},
+  {ref:'#WGE-8845',client:'Grace Mbeki',phone:'696 345 678',property:'Duplex Mvog-Ada',date:'Jan 20',time:'09:00 AM',fee:'5,000 ✓',status:'Pending'},
+  {ref:'#WGE-8844',client:'Pierre Atangana',phone:'654 456 789',property:'Family Home',date:'Jan 19',time:'03:00 PM',fee:'5,000 ✓',status:'Cancelled'},
+  {ref:'#WGE-8843',client:'Chantal Nkomo',phone:'670 567 890',property:'Villa Bastos',date:'Jan 18',time:'11:00 AM',fee:'5,000 ✓',status:'Confirmed'},
+];
+
+const statusClass = {Pending:'badge-gold',Confirmed:'badge-green',Cancelled:'badge-red'};
+document.getElementById('bookingsTableBody').innerHTML = bookings.map(b => `
+  <tr>
+    <td class="text-gold">${b.ref}</td>
+    <td>${b.client}</td>
+    <td>${b.phone}</td>
+    <td>${b.property}</td>
+    <td>${b.date}</td>
+    <td>${b.time}</td>
+    <td>${b.fee}</td>
+    <td><span class="badge ${statusClass[b.status]}">${b.status}</span></td>
+    <td>${b.status==='Pending'?`<button class="dash-action-btn" onclick="confirmBooking(this)">Confirm</button>`:'<span style="color:var(--muted);font-size:.78rem;">—</span>'}</td>
+  </tr>`).join('');
+
+/* Populate inquiries */
+const inquiries = [
+  {name:'Dr. Solange Kenfack',time:'2 hours ago',msg:'Hello, I am interested in the Villa in Bastos. Could you tell me more about the parking situation and whether pets are allowed?',unread:true},
+  {name:'Emmanuel Tchamba',time:'5 hours ago',msg:'I would like to schedule a second visit to the Duplex in Mvog-Ada at my own convenience. Is Saturday morning available?',unread:true},
+  {name:'Mariette Fouda',time:'Yesterday',msg:'Thank you for the visit yesterday. I would like to proceed with the Studio in Omnisports. What are the next steps?',unread:false},
+  {name:'Alain Nkolo',time:'2 days ago',msg:'Do you have any 2-bedroom houses available in Biyem-Assi under 90,000 FCFA per month?',unread:false},
+  {name:'Sandra Bikié',time:'3 days ago',msg:'I am a property owner with 2 houses in Nlongkak. How does the listing commission work exactly?',unread:false},
+];
+
+document.getElementById('inquiriesList').innerHTML = inquiries.map(q => `
+  <div class="inquiry-item ${q.unread?'unread':''}">
+    <div class="inquiry-avatar">${q.name.charAt(0)}</div>
+    <div class="inquiry-content">
+      <div class="inquiry-meta">
+        <strong>${q.name}</strong>
+        <span>${q.time}</span>
+        ${q.unread?'<span class="inquiry-dot"></span>':''}
+      </div>
+      <p>${q.msg}</p>
+      <button class="dash-action-btn" style="margin-top:.5rem;">Reply</button>
+    </div>
+  </div>`).join('');
+</script>
+<script src="js/api.js"></script>
+</body>
+</html>

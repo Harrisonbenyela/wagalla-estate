@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land for Sale — WAGALLA ESTATE</title>
+  <meta name="description" content="Browse verified land plots for sale in Yaoundé, Cameroon. List your land with Wagalla Estate — fast, professional, transparent." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <style>
+    /* ==================== LAND PAGE STYLES ==================== */
+
+    /* ---- Browse section ---- */
+    .land-browse { padding: var(--section-pad) 0; }
+    .land-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2rem; }
+
+    .land-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .land-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+
+    .land-card-img { position:relative; height:200px; overflow:hidden; }
+    .land-card-img img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
+    .land-card:hover .land-card-img img { transform:scale(1.06); }
+    .land-card-overlay { position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(15,15,13,.75)); }
+    .land-card-badges { position:absolute;top:12px;left:12px;display:flex;gap:6px; }
+    .land-area-badge { position:absolute;bottom:12px;right:12px;background:rgba(15,15,13,.75);backdrop-filter:blur(6px);border:1px solid var(--border);color:var(--gold);font-family:var(--font-display);font-size:.9rem;font-weight:700;padding:4px 12px;border-radius:2px; }
+
+    .land-card-body { padding: 18px 20px; }
+    .land-price { font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1; }
+    .land-price-note { font-size:.75rem;color:var(--muted);margin-bottom:.5rem; }
+    .land-title { font-size:1rem;color:var(--ivory);margin-bottom:.3rem; }
+    .land-location { font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:5px; }
+    .land-meta { display:flex;gap:1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted); }
+    .land-meta-item { display:flex;align-items:center;gap:5px; }
+
+    /* Contact button — shows a modal, never reveals owner phone */
+    .land-enquire-btn {
+      width:100%;margin-top:1rem;padding:10px;
+      background:transparent;border:1px solid var(--gold);
+      color:var(--gold);font-family:var(--font-body);font-size:.78rem;font-weight:600;
+      letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;
+      transition:var(--transition);
+    }
+    .land-enquire-btn:hover { background:var(--gold);color:var(--dark); }
+
+    /* ---- Enquiry Modal ---- */
+    .modal-overlay {
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+      z-index:2000;align-items:center;justify-content:center;padding:20px;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal-box {
+      background:var(--charcoal);border:1px solid var(--border);border-radius:6px;
+      width:100%;max-width:500px;padding:36px;position:relative;
+      animation:fadeUp .35s ease both;
+    }
+    .modal-close {
+      position:absolute;top:16px;right:16px;
+      background:none;border:1px solid var(--border);border-radius:2px;
+      color:var(--muted);padding:5px 10px;cursor:pointer;font-family:var(--font-body);font-size:.8rem;
+      transition:var(--transition);
+    }
+    .modal-close:hover { border-color:var(--gold);color:var(--gold); }
+    .modal-privacy-note {
+      background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);
+      border-radius:4px;padding:12px 14px;font-size:.8rem;color:var(--muted);margin-bottom:1.2rem;
+    }
+    .modal-privacy-note strong { color:var(--gold); }
+
+    /* ---- Agreement Modal ---- */
+    .agreement-modal {
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);
+      z-index:3000;align-items:center;justify-content:center;padding:20px;overflow-y:auto;
+    }
+    .agreement-modal.open { display:flex; }
+    .agreement-box {
+      background:var(--charcoal);border:2px solid var(--gold);border-radius:6px;
+      width:100%;max-width:660px;padding:40px;position:relative;margin:auto;
+      animation:fadeUp .4s ease both;
+    }
+    .agreement-seal {
+      width:72px;height:72px;border-radius:50%;background:var(--gold);
+      display:flex;align-items:center;justify-content:center;
+      font-size:2rem;margin:0 auto 1.2rem;
+    }
+    .agreement-title { text-align:center;font-size:1.8rem;color:var(--ivory);margin-bottom:.3rem; }
+    .agreement-subtitle { text-align:center;font-size:.82rem;color:var(--muted);margin-bottom:1.8rem; }
+    .agreement-body { font-size:.88rem;color:var(--muted);line-height:1.85;max-height:320px;overflow-y:auto;padding-right:8px;margin-bottom:1.5rem; }
+    .agreement-body::-webkit-scrollbar { width:4px; }
+    .agreement-body::-webkit-scrollbar-thumb { background:var(--gold-dark);border-radius:2px; }
+    .agreement-term {
+      padding:12px 0;border-bottom:1px solid var(--border);
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .agreement-term:last-child { border:none; }
+    .term-num { color:var(--gold);font-weight:700;font-family:var(--font-display);font-size:1.1rem;flex-shrink:0;line-height:1.4; }
+    .agreement-checks { display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem; }
+    .agreement-check { display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted); }
+    .agreement-check input { margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0; }
+    .agreement-check strong { color:var(--ivory); }
+
+    /* ---- Upload Form ---- */
+    .upload-section {
+      padding: var(--section-pad) 0;
+      background: var(--charcoal);
+      display:none;
+    }
+    .upload-section.active { display:block; }
+    .upload-layout { display:grid;grid-template-columns:1fr 300px;gap:2.5rem;align-items:start; }
+    .upload-form-card { background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:36px; }
+    .upload-step-title { font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--border); }
+    .photo-upload-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem; }
+    .photo-box {
+      aspect-ratio:4/3;border:2px dashed var(--border);border-radius:4px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      cursor:pointer;transition:var(--transition);text-align:center;padding:10px;gap:4px;
+      position:relative;overflow:hidden;
+    }
+    .photo-box:hover { border-color:var(--gold);background:rgba(201,168,76,.04); }
+    .photo-box .ph-icon { font-size:1.6rem; }
+    .photo-box .ph-label { font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted); }
+    .photo-box input[type=file] { display:none; }
+    .photo-box.uploaded { border-color:var(--gold);border-style:solid; }
+    .photo-box.uploaded .ph-icon { color:var(--gold); }
+    .photo-preview {
+      position:absolute;inset:0;background-size:cover;background-position:center;
+      opacity:0;transition:opacity .3s;
+    }
+    .photo-box.uploaded .photo-preview { opacity:1; }
+    .photo-box.uploaded .ph-icon, .photo-box.uploaded .ph-label { 
+      position:relative;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.8);
+    }
+
+    /* Upload sidebar info */
+    .upload-info-card { background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:1.2rem; }
+    .upload-info-card h4 { font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory);margin-bottom:.8rem; }
+    .upload-info-item { display:flex;gap:8px;font-size:.83rem;color:var(--muted);margin-bottom:.5rem;line-height:1.5; }
+    .upload-info-item span { color:var(--gold);flex-shrink:0; }
+
+    /* ---- Success screen ---- */
+    .upload-success { display:none;text-align:center;padding:48px 36px; }
+    .upload-success.show { display:block; }
+
+    /* ---- Sell CTA banner ---- */
+    .sell-cta {
+      background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));
+      border:1px solid rgba(201,168,76,.3);border-radius:4px;
+      padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:2rem;
+      margin:2.5rem 0;flex-wrap:wrap;
+    }
+    .sell-cta-text h3 { font-size:1.4rem;color:var(--ivory);margin-bottom:.3rem; }
+    .sell-cta-text p { font-size:.86rem;color:var(--muted); }
+
+    /* ---- Responsive ---- */
+    @media(max-width:900px){
+      .land-grid{grid-template-columns:1fr 1fr;}
+      .upload-layout{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      .land-grid{grid-template-columns:1fr;}
+      .photo-upload-grid{grid-template-columns:repeat(2,1fr);}
+      .sell-cta{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html" class="active">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Land for Sale</span>
+    </div>
+    <p class="section-label animate-fadeup">Verified Land Plots</p>
+    <h1 class="section-title animate-fadeup delay-1">Land for Sale <span>in Yaoundé</span></h1>
+    <p class="section-subtitle animate-fadeup delay-2">Invest in Cameroon's fastest-growing real estate asset. Verified land plots with clear titles, transparent pricing, and full documentation support.</p>
+  </div>
+</section>
+
+<!-- ==================== PRIVACY NOTICE BANNER ==================== -->
+<div style="background:rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.2);padding:12px 0;">
+  <div class="container" style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);">
+    <span style="font-size:1.1rem;">🔒</span>
+    <span><strong style="color:var(--ivory);">Privacy Protected:</strong> Land owner contact details are kept strictly confidential. All enquiries go through Wagalla Estate as your trusted intermediary. We contact the owner on your behalf.</span>
+  </div>
+</div>
+
+<!-- ==================== BROWSE LAND LISTINGS ==================== -->
+<section class="land-browse">
+  <div class="container">
+
+    <!-- Sell CTA Banner -->
+    <div class="sell-cta">
+      <div class="sell-cta-text">
+        <h3>🌿 Do You Own Land to Sell?</h3>
+        <p>List your plot with Wagalla Estate — take photos on your phone, fill a simple form, and reach thousands of serious buyers. Fast, professional, confidential.</p>
+      </div>
+      <button class="btn btn-gold" onclick="openAgreement()">List Your Land →</button>
+    </div>
+
+    <!-- Filter bar -->
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center;">
+      <span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-right:.5rem;">Filter:</span>
+      <button class="filter-chip active" onclick="filterLand(this,'all')">All Areas</button>
+      <button class="filter-chip" onclick="filterLand(this,'Bastos')">Bastos</button>
+      <button class="filter-chip" onclick="filterLand(this,'Biyem-Assi')">Biyem-Assi</button>
+      <button class="filter-chip" onclick="filterLand(this,'Mendong')">Mendong</button>
+      <button class="filter-chip" onclick="filterLand(this,'Mvan')">Mvan</button>
+      <button class="filter-chip" onclick="filterLand(this,'Nlongkak')">Nlongkak</button>
+      <button class="filter-chip" onclick="filterLand(this,'Omnisports')">Omnisports</button>
+      <button class="filter-chip" onclick="filterLand(this,'Mvog-Ada')">Mvog-Ada</button>
+      <button class="filter-chip" onclick="filterLand(this,'Ngoa-Ekellé')">Ngoa-Ekellé</button>
+    </div>
+
+    <!-- Land Cards -->
+    <div class="lgrid" id="landGrid" aria-live="polite"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="landPagination" style="margin-top:2.5rem;"></div>
+
+  </div>
+</section>
+
+<!-- ==================== UPLOAD SECTION (shown after agreement) ==================== -->
+<section class="upload-section" id="uploadSection">
+  <div class="container">
+    <p class="section-label">List Your Land</p>
+    <h2 class="section-title">Upload Your <span>Land Details</span></h2>
+    <p class="section-subtitle" style="margin-bottom:2.5rem;">Simply fill the form below. Your contact details are <strong style="color:var(--gold);">never shown publicly</strong> — we handle all buyer enquiries on your behalf.</p>
+
+    <div class="upload-layout">
+      <!-- FORM -->
+      <div>
+        <div class="upload-form-card" id="uploadForm">
+
+          <!-- Section 1: Owner Account -->
+          <p class="upload-step-title">1. Your Account Details</p>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Emmanuel" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Wagalla" /></div>
+          </div>
+          <div class="form-group"><label>Phone Number <span style="color:var(--muted);font-size:.7rem;">(Private — admin only)</span></label><input type="tel" placeholder="+(237) 6XX XXX XXX" /></div>
+          <div class="form-group"><label>WhatsApp Number <span style="color:var(--muted);font-size:.7rem;">(Private — admin only)</span></label><input type="tel" placeholder="+(237) 6XX XXX XXX" /></div>
+          <div class="form-group"><label>Email Address <span style="color:var(--muted);font-size:.7rem;">(Private — admin only)</span></label><input type="email" placeholder="you@example.cm" /></div>
+          <div class="form-group"><label>National ID Number <span style="color:var(--muted);font-size:.7rem;">(For verification — never published)</span></label><input type="text" placeholder="CMR-XXXXXXXX" /></div>
+          <div class="form-group"><label>Password</label><input type="password" placeholder="Create your account password" /></div>
+
+          <!-- Section 2: Land Info -->
+          <p class="upload-step-title" style="margin-top:1rem;">2. Land Information</p>
+          <div class="form-group"><label>Plot / Land Title</label><input type="text" placeholder="e.g. Corner plot near the primary school" /></div>
+          <div class="form-group"><label>Description</label><textarea rows="4" placeholder="Describe your land — terrain type (flat/sloped), surrounding area, access road, notable features…"></textarea></div>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group">
+              <label>Neighbourhood</label>
+              <select>
+                <option value="">Select area…</option>
+                <option>Bastos</option><option>Biyem-Assi</option><option>Mvan</option>
+                <option>Omnisports</option><option>Mvog-Ada</option><option>Mendong</option>
+                <option>Nlongkak</option><option>Ngoa-Ekellé</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Precise Location / Landmark</label><input type="text" placeholder="e.g. Behind Lycée de Mendong" /></div>
+          </div>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group"><label>Land Area (m²)</label><input type="number" placeholder="e.g. 800" /></div>
+            <div class="form-group">
+              <label>Land Use</label>
+              <select>
+                <option>Residential</option><option>Commercial</option>
+                <option>Agricultural</option><option>Mixed Use</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section 3: Pricing -->
+          <p class="upload-step-title" style="margin-top:1rem;">3. Pricing</p>
+          <div class="form-group"><label>Your Asking Price (FCFA)</label><input type="number" id="landPriceInput" placeholder="e.g. 25000000" oninput="calcLandComm()" /></div>
+          <div style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:18px;margin-bottom:1.2rem;">
+            <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;">Commission Breakdown</div>
+            <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--border);">
+              <span style="color:var(--muted);">Your asking price</span>
+              <span style="color:var(--ivory);" id="lcAskingPrice">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--border);">
+              <span style="color:var(--muted);">Wagalla Estate commission (10%)</span>
+              <span style="color:var(--gold);font-family:var(--font-display);font-weight:600;" id="lcCommission">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;">
+              <span style="color:var(--muted);">You receive</span>
+              <span style="color:var(--ivory);font-family:var(--font-display);font-weight:600;" id="lcYouReceive">—</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Price Negotiable?</label>
+            <select><option>Yes — open to offers</option><option>No — fixed price</option><option>Slightly negotiable</option></select>
+          </div>
+
+          <!-- Section 4: Documents -->
+          <p class="upload-step-title" style="margin-top:1rem;">4. Land Documents</p>
+          <div class="form-group">
+            <label>Document Type Available</label>
+            <select>
+              <option>Titre Foncier (Land Title)</option>
+              <option>Attestation de Possession</option>
+              <option>Acte de Vente</option>
+              <option>Cession de Terrain</option>
+              <option>Other (describe in notes)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Additional Notes on Documents</label><textarea rows="2" placeholder="Any important notes about the land title, disputes, or legal status…"></textarea></div>
+
+          <!-- Section 5: Photos -->
+          <p class="upload-step-title" style="margin-top:1rem;">5. Land Photos <span style="color:var(--muted);font-style:italic;font-family:var(--font-display);">(Take from your phone)</span></p>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;">Upload clear photos of your land. More photos = more buyer interest. Tip: take photos in the morning for best natural light.</p>
+          <div class="photo-upload-grid">
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">📸</div>
+              <div class="ph-label">Front / Entrance View</div>
+            </div>
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">🌄</div>
+              <div class="ph-label">Panoramic / Wide View</div>
+            </div>
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">🛤</div>
+              <div class="ph-label">Access Road</div>
+            </div>
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">🔲</div>
+              <div class="ph-label">Plot Boundary</div>
+            </div>
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">🌿</div>
+              <div class="ph-label">Terrain / Ground</div>
+            </div>
+            <div class="photo-box" onclick="this.querySelector('input').click()">
+              <input type="file" accept="image/*" onchange="previewPhoto(this)" />
+              <div class="photo-preview"></div>
+              <div class="ph-icon">📄</div>
+              <div class="ph-label">Document Photo</div><div class="ph-label" style="color:var(--gold);font-size:.58rem;">🔒 private — admins only</div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:14px 16px;font-size:.8rem;color:var(--muted);margin-bottom:1.2rem;">
+            🔒 <strong style="color:var(--gold);">Your privacy is protected.</strong> Your phone number, email, and contact details will <em>never</em> be displayed on the website or shared with buyers. Wagalla Estate acts as your exclusive intermediary for all enquiries.
+          </div>
+
+          <button class="btn btn-gold" id="landSubmitBtn" style="width:100%;padding:14px;" onclick="submitLandListing()">✓ Publish my land</button>
+        </div>
+
+        <!-- Success -->
+        <div class="upload-success" id="uploadSuccess">
+          <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+          <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-bottom:.5rem;">Listing Submitted!</h2>
+          <p style="color:var(--muted);max-width:440px;margin:0 auto 1.5rem;line-height:1.7;">Our team will review your land listing and publish it within 24 hours. We will contact you via SMS to confirm. All buyer enquiries will be routed through us.</p>
+          <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:18px;margin-bottom:1.5rem;display:inline-block;">
+            <div style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Listing Reference</div>
+            <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--gold);font-weight:700;" id="landRef">WGL-LAND-2025-0041</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+            <a href="land-for-sale.html" class="btn btn-outline-gold">View All Land Listings</a>
+            <a href="index.html" class="btn btn-outline">Back to Homepage</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR INFO -->
+      <aside>
+        <div class="upload-info-card">
+          <h4>How It Works</h4>
+          <div class="upload-info-item"><span>①</span> Fill this form with your land details and photos</div>
+          <div class="upload-info-item"><span>②</span> Our team verifies and publishes your listing within 24 hours</div>
+          <div class="upload-info-item"><span>③</span> Interested buyers enquire through Wagalla Estate — we contact you</div>
+          <div class="upload-info-item"><span>④</span> We facilitate the sale and handle all documentation</div>
+          <div class="upload-info-item"><span>⑤</span> Upon successful sale, 10% commission is paid to Wagalla Estate</div>
+        </div>
+
+        <div class="upload-info-card">
+          <h4>🔒 Your Privacy</h4>
+          <div class="upload-info-item"><span>✓</span> Your phone number is <strong>never shown</strong> on the website</div>
+          <div class="upload-info-item"><span>✓</span> Your email is <strong>never shared</strong> with buyers</div>
+          <div class="upload-info-item"><span>✓</span> Only Wagalla Estate admins can see your contact info</div>
+          <div class="upload-info-item"><span>✓</span> All buyer messages go through us first</div>
+          <div class="upload-info-item"><span>✓</span> You stay in control at all times</div>
+        </div>
+
+        <div class="upload-info-card" style="background:var(--gold);border-color:var(--gold);">
+          <h4 style="color:var(--dark);">Commission</h4>
+          <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--dark);line-height:1;margin:0.3rem 0;">10%</div>
+          <p style="font-size:.82rem;color:rgba(15,15,13,.7);line-height:1.6;">of the final sale price, paid only when your land is successfully sold. No upfront fees.</p>
+        </div>
+
+        <div class="upload-info-card">
+          <h4>Need Help?</h4>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:.8rem;">Our team can assist you fill this form in person or over the phone.</p>
+          <a href="tel:+237650142377" style="display:block;font-size:.92rem;font-weight:700;color:var(--gold);">📞 +(237) 650-142-377</a>
+          <a href="tel:+237654766742" style="display:block;font-size:.92rem;font-weight:700;color:var(--gold);margin-top:.3rem;">📞 +(237) 654-766-742</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OWNER AGREEMENT MODAL ==================== -->
+<div class="agreement-modal" id="agreementModal">
+  <div class="agreement-box">
+    <div class="agreement-seal">📜</div>
+    <h2 class="agreement-title">Land Listing Agreement</h2>
+    <p class="agreement-subtitle">Wagalla Estate — Yaoundé, Cameroon<br>Please read and accept the terms before listing your land.</p>
+
+    <div class="agreement-body">
+      <div class="agreement-term">
+        <div class="term-num">1.</div>
+        <div><strong style="color:var(--ivory);">Commission on Sale.</strong> Upon successful sale of your land facilitated by Wagalla Estate, you agree to pay a commission of <strong style="color:var(--gold);">10% of the final agreed sale price</strong> to Wagalla Estate. This commission is due only upon completion of the sale — there are no upfront listing fees.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">2.</div>
+        <div><strong style="color:var(--ivory);">Privacy & Contact Confidentiality.</strong> Your personal contact details — including phone numbers, email address, and identity documents — will <strong style="color:var(--gold);">never be displayed publicly</strong> on the Wagalla Estate website or shared with potential buyers. Wagalla Estate acts exclusively as your intermediary for all buyer communications.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">3.</div>
+        <div><strong style="color:var(--ivory);">Accuracy of Information.</strong> You confirm that all information submitted about your land — including size, price, document type, and photos — is accurate and truthful. Wagalla Estate reserves the right to reject or remove listings that are found to be inaccurate or fraudulent.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">4.</div>
+        <div><strong style="color:var(--ivory);">Exclusivity Period.</strong> During the listing period on Wagalla Estate's platform, you agree to route all interested buyers through Wagalla Estate and not to circumvent the agency relationship. Any sale to a buyer introduced by Wagalla Estate is subject to the 10% commission regardless of where the final transaction is completed.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">5.</div>
+        <div><strong style="color:var(--ivory);">Documentation Support.</strong> Wagalla Estate may assist with land documentation (dossier technique, title registration, notarial acts) as a separate paid service. These fees are distinct from the sale commission and will be quoted separately upon request.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">6.</div>
+        <div><strong style="color:var(--ivory);">Listing Review.</strong> All listings are subject to review and verification by Wagalla Estate before publication. We reserve the right to decline listings that do not meet our quality or legal standards. Review typically takes 24 hours.</div>
+      </div>
+      <div class="agreement-term">
+        <div class="term-num">7.</div>
+        <div><strong style="color:var(--ivory);">Governing Law.</strong> This agreement is governed by the laws of the Republic of Cameroon. Any disputes shall be resolved through good-faith negotiation, failing which through the competent courts of Yaoundé.</div>
+      </div>
+    </div>
+
+    <div class="agreement-checks">
+      <label class="agreement-check">
+        <input type="checkbox" id="check1" onchange="checkAllAgreement()" />
+        <span>I understand and accept that <strong>10% of the final sale price</strong> will be paid to Wagalla Estate upon successful sale of my land.</span>
+      </label>
+      <label class="agreement-check">
+        <input type="checkbox" id="check2" onchange="checkAllAgreement()" />
+        <span>I confirm that my <strong>personal contact details will remain private</strong> and only visible to Wagalla Estate admins — never to buyers or the public.</span>
+      </label>
+      <label class="agreement-check">
+        <input type="checkbox" id="check3" onchange="checkAllAgreement()" />
+        <span>I confirm all information I provide about my land is <strong>accurate and truthful</strong>.</span>
+      </label>
+      <label class="agreement-check">
+        <input type="checkbox" id="check4" onchange="checkAllAgreement()" />
+        <span>I have read and I accept all terms of the <strong>Wagalla Estate Land Listing Agreement</strong>.</span>
+      </label>
+    </div>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="closeAgreement()" style="flex:1;">Decline</button>
+      <button class="btn btn-gold" id="acceptAgreementBtn" onclick="acceptAgreement()" style="flex:2;opacity:.4;pointer-events:none;" disabled>
+        ✓ I Agree — Proceed to Upload Form
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo.jpeg" alt="Wagalla Estate" class="footer-brand-logo" />
+        <div class="footer-brand-name">WAGALLA</div>
+        <div class="footer-brand-tag">Estate · Cameroon</div>
+        <p class="footer-desc">Yaoundé's trusted real estate agency connecting property owners with quality buyers since 2012.</p>
+        <p class="footer-motto">"Dream, invest, &amp; live comfortable"</p>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="listings.html">Houses for Rent</a></li>
+          <li><a href="land-for-sale.html">Land for Sale</a></li>
+          <li><a href="listings.html">Guest Houses</a></li>
+          <li><a href="listings.html">Hotels</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>List With Us</h4>
+        <ul>
+          <li><a href="register-property.html">List a House</a></li>
+          <li><a href="land-for-sale.html#list">List Your Land</a></li>
+          <li><a href="services.html">Our Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377<br>+(237) 654-766-742</div></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div>Yaoundé, Cameroon</div></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span><div>Mon–Fri: 8h–18h · Sat: 9h–15h</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wagalla Estate. All rights reserved. Owner contacts are strictly confidential.</span>
+      <div class="footer-socials"><a href="#">f</a><a href="#">𝕏</a><a href="#">💬</a></div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="js/api.js"></script>
+<script src="js/land.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Houses &amp; Land for Sale and Rent in Yaoundé — WAGALLA ESTATE</title>
+  <meta name="description" content="Browse premium houses for rent, guest houses, studios and hotels in Yaoundé, Cameroon. Verified listings with full photo galleries." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/listings.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html" class="active">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Listings</span>
+    </div>
+    <p class="section-label animate-fadeup">Houses &amp; Land</p>
+    <h1 class="section-title animate-fadeup delay-1">Browse Our <span>Listings</span></h1>
+    <p class="section-subtitle animate-fadeup delay-2">Houses, guest houses and plots of land across Yaoundé — added by property owners and handled for you by Wagalla Estate, with photos, clear prices and easy enquiries.</p>
+  </div>
+</section>
+
+<!-- ==================== LISTINGS BODY ==================== -->
+<div class="container">
+  <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Type of listing">
+    <button class="type-tab active" role="tab" aria-selected="true" data-type="all" type="button">All listings</button>
+    <button class="type-tab" role="tab" aria-selected="false" data-type="property" type="button">🏠 Houses &amp; stays</button>
+    <button class="type-tab" role="tab" aria-selected="false" data-type="land" type="button">🌿 Land for sale</button>
+  </div>
+
+  <div class="listings-layout">
+
+    <!-- FILTERS -->
+    <aside class="filter-sidebar" id="filterSidebar" aria-label="Filters">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button class="filter-clear" id="clearFilters" type="button">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Search</div>
+        <input type="search" class="search-input" id="searchInput" placeholder="Villa, studio, plot…" maxlength="80" aria-label="Search listings" />
+      </div>
+
+      <div class="filter-group" data-for="property">
+        <div class="filter-group-title">Property type</div>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" data-group="cats" data-value="house_rent" aria-pressed="false">House for rent</button>
+          <button type="button" class="filter-chip" data-group="cats" data-value="studio" aria-pressed="false">Studio</button>
+          <button type="button" class="filter-chip" data-group="cats" data-value="villa" aria-pressed="false">Villa</button>
+          <button type="button" class="filter-chip" data-group="cats" data-value="duplex" aria-pressed="false">Duplex</button>
+          <button type="button" class="filter-chip" data-group="cats" data-value="guest_house" aria-pressed="false">Guest house</button>
+          <button type="button" class="filter-chip" data-group="cats" data-value="hotel" aria-pressed="false">Hotel</button>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="land" hidden>
+        <div class="filter-group-title">Land use</div>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" data-group="uses" data-value="residential" aria-pressed="false">Residential</button>
+          <button type="button" class="filter-chip" data-group="uses" data-value="commercial" aria-pressed="false">Commercial</button>
+          <button type="button" class="filter-chip" data-group="uses" data-value="agricultural" aria-pressed="false">Agricultural</button>
+          <button type="button" class="filter-chip" data-group="uses" data-value="mixed" aria-pressed="false">Mixed use</button>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="property land" hidden>
+        <div class="filter-group-title">Maximum price</div>
+        <div class="price-range-display"><span id="priceVal">Any price</span></div>
+        <input type="range" class="range-slider" id="priceRange" min="0" max="500000" step="10000" value="500000" aria-label="Maximum price" />
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Neighbourhood</div>
+        <div class="filter-checkbox-list">
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Bastos" /> Bastos</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Biyem-Assi" /> Biyem-Assi</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Mvan" /> Mvan</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Omnisports" /> Omnisports</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Mvog-Ada" /> Mvog-Ada</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Ngoa-Ekellé" /> Ngoa-Ekellé</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Mendong" /> Mendong</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Nlongkak" /> Nlongkak</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="hoods" value="Other" /> Other</label>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="property">
+        <div class="filter-group-title">Bedrooms (at least)</div>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" data-group="beds" data-value="1" aria-pressed="false">1+</button>
+          <button type="button" class="filter-chip" data-group="beds" data-value="2" aria-pressed="false">2+</button>
+          <button type="button" class="filter-chip" data-group="beds" data-value="3" aria-pressed="false">3+</button>
+          <button type="button" class="filter-chip" data-group="beds" data-value="4" aria-pressed="false">4+</button>
+          <button type="button" class="filter-chip" data-group="beds" data-value="5" aria-pressed="false">5+</button>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="land" hidden>
+        <div class="filter-group-title">Minimum size</div>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" data-group="minArea" data-value="500" aria-pressed="false">500 m²+</button>
+          <button type="button" class="filter-chip" data-group="minArea" data-value="1000" aria-pressed="false">1,000 m²+</button>
+          <button type="button" class="filter-chip" data-group="minArea" data-value="2000" aria-pressed="false">2,000 m²+</button>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="property">
+        <div class="filter-group-title">Amenities</div>
+        <div class="filter-checkbox-list">
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Parking" /> Parking</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Garden" /> Garden</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Security guard" /> Security guard</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Generator" /> Generator</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Water tank" /> Water tank</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Wi-Fi included" /> Wi-Fi included</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Furnished" /> Furnished</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Air conditioning" /> Air conditioning</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Swimming pool" /> Swimming pool</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="CCTV / Alarm" /> CCTV / Alarm</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Solar power" /> Solar power</label>
+          <label class="filter-checkbox"><input type="checkbox" data-group="amenities" value="Pet friendly" /> Pet friendly</label>
+        </div>
+      </div>
+
+      <div class="filter-group" data-for="property">
+        <div class="filter-group-title">Eco-friendly</div>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip" data-group="eco" data-value="1" aria-pressed="false">🌿 Eco-friendly homes</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RESULTS -->
+    <div class="listings-main">
+      <button class="btn btn-outline filter-toggle" id="filterToggle" type="button">⚙ Filters</button>
+      <div class="listings-topbar">
+        <p class="listings-count" id="resultCount" aria-live="polite">Loading…</p>
+        <div class="listings-sort">
+          <label for="sortSelect">Sort by:</label>
+          <select class="sort-select" id="sortSelect"></select>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" type="button" title="Grid view" aria-label="Grid view">⊞</button>
+            <button class="view-btn" data-view="list" type="button" title="List view" aria-label="List view">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="listings-results lgrid" id="listingsGrid" aria-live="polite"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== DETAIL POP-UP ==================== -->
+<div class="lm-overlay" id="detailModal" aria-hidden="true">
+  <div class="lm-box" id="detailBox" role="dialog" aria-modal="true" aria-labelledby="dmTitle"></div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div>
+        <div class="footer-brand-tag">Estate · Cameroon</div>
+        <p class="footer-desc">Yaoundé's trusted real estate agency connecting property owners with quality tenants since 2020.</p>
+        <p class="footer-motto">"Dream, invest, &amp; live comfortable"</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Houses for Rent</a></li>
+          <li><a href="#">Guest Houses</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Studios</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377<br>+(237) 654-766-742</div></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div>Yaoundé, Cameroon</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wagala Estate. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#">f</a><a href="#">𝕏</a><a href="#">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/listings.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List Your Property — WAGALA ESTATE</title>
+  <meta name="description" content="Register and list your property with Wagala Estate. Reach thousands of potential tenants in Yaoundé, Cameroon." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .reg-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 2.5rem;
+      padding: var(--section-pad) 0;
+      align-items: start;
+    }
+    .reg-form-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px;
+    }
+    .form-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 1.5rem 0 0.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+    .form-section-title:first-child { padding-top: 0; }
+    .img-upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+    .img-upload-box {
+      aspect-ratio: 16/10;
+      border: 2px dashed var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      text-align: center;
+      padding: 12px;
+      gap: 6px;
+    }
+    .img-upload-box:hover { border-color: var(--gold); background: rgba(201,168,76,.04); }
+    .img-upload-box .upload-icon { font-size: 1.8rem; }
+    .img-upload-box .upload-label { font-size: 0.72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .img-upload-box .upload-sub { font-size: 0.65rem; color: rgba(250,247,240,.25); }
+    .reg-sidebar { position: sticky; top: calc(var(--nav-h) + 20px); }
+    .reg-info-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; padding: 24px; margin-bottom: 1.2rem; }
+    .reg-info-card h4 { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); margin-bottom: .8rem; }
+    .comm-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .84rem; }
+    .comm-row:last-child { border: none; }
+    .comm-label { color: var(--muted); }
+    .comm-value { color: var(--gold); font-family: var(--font-display); font-weight: 600; }
+    .step-indicator { display: flex; gap: 0; margin-bottom: 2rem; }
+    .step-dot { flex: 1; height: 3px; background: var(--border); transition: background .3s; }
+    .step-dot.active { background: var(--gold); }
+    .grid-3-col { display: grid; grid-template-columns: repeat(3,1fr); gap:1rem; }
+    @media(max-width:900px){ .reg-layout{grid-template-columns:1fr;} .reg-sidebar{position:static;} .grid-3-col{grid-template-columns:1fr;} }
+    @media(max-width:600px){ .img-upload-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>List Your Property</span>
+    </div>
+    <p class="section-label animate-fadeup">For Property Owners</p>
+    <h1 class="section-title animate-fadeup delay-1">List Your <span>Property</span></h1>
+    <p class="section-subtitle animate-fadeup delay-2">Join 240+ owners earning rental income through Wagala Estate. Register your property and reach thousands of verified clients in Yaoundé.</p>
+  </div>
+</section>
+
+<!-- HOUSE OWNER AGREEMENT MODAL -->
+<div style="display:flex;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);z-index:3000;align-items:center;justify-content:center;padding:20px;overflow-y:auto;" id="houseAgreementModal">
+  <div style="background:var(--charcoal);border:2px solid var(--gold);border-radius:6px;width:100%;max-width:640px;padding:40px;position:relative;margin:auto;animation:fadeUp .4s ease both;">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.2rem;">🏠</div>
+    <h2 style="text-align:center;font-family:var(--font-display);font-size:1.8rem;color:var(--ivory);margin-bottom:.3rem;">Property Owner Agreement</h2>
+    <p style="text-align:center;font-size:.82rem;color:var(--muted);margin-bottom:1.8rem;">Wagalla Estate · Yaoundé, Cameroon<br>Please read and accept all terms before listing your property.</p>
+    <div style="font-size:.87rem;color:var(--muted);line-height:1.85;max-height:320px;overflow-y:auto;padding-right:8px;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:4px;padding:16px;">
+      <p style="margin-bottom:.8rem;"><strong style="color:var(--gold);">1. First Month Rent Commission.</strong> Upon successful rental of your property through Wagalla Estate, the <strong style="color:var(--ivory);">first full month's rent is paid to Wagalla Estate</strong> as the agency commission. From month 2 onward, 100% of rent is yours. No upfront fees.</p>
+      <p style="margin-bottom:.8rem;"><strong style="color:var(--gold);">2. Contact Confidentiality.</strong> Your phone number, email, and all personal details are <strong style="color:var(--ivory);">strictly private</strong> — never displayed on the website or shared with tenants. Only Wagalla Estate admins can access your contact information.</p>
+      <p style="margin-bottom:.8rem;"><strong style="color:var(--gold);">3. Visiting Fee.</strong> Each tenant pays 5,000 FCFA to Wagalla Estate before visiting your property. This is retained by Wagalla Estate and does not affect your rent.</p>
+      <p style="margin-bottom:.8rem;"><strong style="color:var(--gold);">4. Accuracy.</strong> All property details you submit must be accurate and truthful. Wagalla Estate may remove listings found to be misleading.</p>
+      <p style="margin-bottom:.8rem;"><strong style="color:var(--gold);">5. Anti-Circumvention.</strong> Any tenant introduced through Wagalla Estate remains subject to the first-month commission, regardless of where the lease is signed.</p>
+      <p><strong style="color:var(--gold);">6. Listing Review.</strong> Listings go live within 24 hours after our team review. We may request additional photos or documents.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem;">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="hc1" onchange="checkHouseAgreement()" style="margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;" /><span>I understand the <strong style="color:var(--ivory);">first month's rent goes to Wagalla Estate</strong> as commission upon successful rental.</span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="hc2" onchange="checkHouseAgreement()" style="margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;" /><span>I confirm my <strong style="color:var(--ivory);">contact details are confidential</strong> — never visible to tenants or the public.</span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="hc3" onchange="checkHouseAgreement()" style="margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;" /><span>All property information I submit is <strong style="color:var(--ivory);">accurate and truthful</strong>.</span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="hc4" onchange="checkHouseAgreement()" style="margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;" /><span>I fully accept the <strong style="color:var(--ivory);">Wagalla Estate Property Owner Agreement</strong>.</span></label>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-outline" style="flex:1;">Decline</a>
+      <button id="houseAcceptBtn" class="btn btn-gold" onclick="acceptHouseAgreement()" style="flex:2;opacity:.4;pointer-events:none;" disabled>✓ I Agree — List My Property</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="container">
+  <div class="reg-layout">
+
+    <!-- FORM -->
+    <div>
+      <!-- Progress -->
+      <div class="step-indicator" id="stepIndicator" style="display:none;">
+        <div class="step-dot active" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+        <div class="step-dot" id="dot4"></div>
+      </div>
+
+      <!-- STEP 1: Owner Info -->
+      <div id="regStep1" style="display:none;">
+        <div class="reg-form-card">
+          <p class="form-section-title">Step 1 of 4 — Owner Information</p>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Emmanuel" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Wagala" /></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.cm" /></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+(237) 6XX XXX XXX" /></div>
+          <div class="form-group"><label>WhatsApp (if different)</label><input type="tel" placeholder="+(237) 6XX XXX XXX" /></div>
+          <div class="form-group">
+            <label>ID Type</label>
+            <select><option>National ID Card</option><option>Passport</option><option>Residence Permit</option></select>
+          </div>
+          <div class="form-group"><label>ID Number</label><input type="text" placeholder="CMR-XXXXXXXX" /></div>
+          <div class="form-group">
+            <label>Password</label><input type="password" placeholder="Create a secure password" />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label><input type="password" placeholder="Repeat password" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+            <button class="btn btn-gold" onclick="nextRegStep(1)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Property Details -->
+      <div id="regStep2" style="display:none;">
+        <div class="reg-form-card">
+          <p class="form-section-title">Step 2 of 4 — Property Details</p>
+          <div class="form-group"><label>Property Title</label><input type="text" placeholder="e.g. Modern 4-Bedroom Villa with Garden" /></div>
+          <div class="form-group"><label>Description</label><textarea rows="5" placeholder="Describe your property in detail — size, condition, features, neighbourhood highlights…"></textarea></div>
+          <div class="grid-3-col">
+            <div class="form-group">
+              <label>Category</label>
+              <select>
+                <option>House for Rent</option>
+                <option>Guest House</option>
+                <option>Hotel</option>
+                <option>Studio / Apartment</option>
+                <option>Villa</option>
+                <option>Duplex</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Price (FCFA)</label><input type="number" placeholder="e.g. 150000" /></div>
+            <div class="form-group">
+              <label>Per</label>
+              <select><option>Month</option><option>Night</option><option>Year</option></select>
+            </div>
+          </div>
+          <div class="grid-3-col">
+            <div class="form-group"><label>Bedrooms</label><select><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+            <div class="form-group"><label>Bathrooms</label><select><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+            <div class="form-group"><label>Area (m²)</label><input type="number" placeholder="e.g. 180" /></div>
+          </div>
+          <p class="form-section-title">Location</p>
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group"><label>Neighbourhood</label><select><option>Bastos</option><option>Biyem-Assi</option><option>Mvan</option><option>Omnisports</option><option>Mvog-Ada</option><option>Ngoa-Ekellé</option><option>Mendong</option><option>Nlongkak</option><option>Other</option></select></div>
+            <div class="form-group"><label>Street / Landmark</label><input type="text" placeholder="e.g. Rue de Nachtigal, near Total" /></div>
+          </div>
+          <p class="form-section-title">Amenities</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;">
+            <label class="filter-checkbox"><input type="checkbox" /> Parking</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Garden</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Security guard</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Generator</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Water tank</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Wi-Fi included</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Furnished</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Air conditioning</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Swimming pool</label>
+            <label class="filter-checkbox"><input type="checkbox" /> CCTV / Alarm</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Solar power</label>
+            <label class="filter-checkbox"><input type="checkbox" /> Pet friendly</label>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:space-between;margin-top:1.5rem;">
+            <button class="btn btn-outline" onclick="prevRegStep(2)">‹ Back</button>
+            <button class="btn btn-gold" onclick="nextRegStep(2)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Photos -->
+      <div id="regStep3" style="display:none;">
+        <div class="reg-form-card">
+          <p class="form-section-title">Step 3 of 4 — Property Photos</p>
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1.5rem;">Upload high-quality photos of your property. Multiple views increase trust and bookings by up to 3×.</p>
+          <div class="img-upload-grid">
+            <div class="img-upload-box" onclick="triggerUpload('front')">
+              <div class="upload-icon">🏠</div>
+              <div class="upload-label">Front View</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="front" accept="image/*" style="display:none" onchange="previewUpload(this,'front')" />
+            </div>
+            <div class="img-upload-box" onclick="triggerUpload('back')">
+              <div class="upload-icon">🏡</div>
+              <div class="upload-label">Back View</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="back" accept="image/*" style="display:none" onchange="previewUpload(this,'back')" />
+            </div>
+            <div class="img-upload-box" onclick="triggerUpload('top')">
+              <div class="upload-icon">🛸</div>
+              <div class="upload-label">Top / Aerial View</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="top" accept="image/*" style="display:none" onchange="previewUpload(this,'top')" />
+            </div>
+            <div class="img-upload-box" onclick="triggerUpload('living')">
+              <div class="upload-icon">🛋</div>
+              <div class="upload-label">Living Room</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="living" accept="image/*" style="display:none" onchange="previewUpload(this,'living')" />
+            </div>
+            <div class="img-upload-box" onclick="triggerUpload('bedroom')">
+              <div class="upload-icon">🛏</div>
+              <div class="upload-label">Bedroom</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="bedroom" accept="image/*" style="display:none" onchange="previewUpload(this,'bedroom')" />
+            </div>
+            <div class="img-upload-box" onclick="triggerUpload('kitchen')">
+              <div class="upload-icon">🍳</div>
+              <div class="upload-label">Kitchen / Bathroom</div>
+              <div class="upload-sub">Click or drag photo here</div>
+              <input type="file" id="kitchen" accept="image/*" style="display:none" onchange="previewUpload(this,'kitchen')" />
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;justify-content:space-between;margin-top:1.5rem;">
+            <button class="btn btn-outline" onclick="prevRegStep(3)">‹ Back</button>
+            <button class="btn btn-gold" onclick="nextRegStep(3)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Commission & Submit -->
+      <div id="regStep4" style="display:none;">
+        <div class="reg-form-card">
+          <p class="form-section-title">Step 4 of 4 — Review &amp; Publish</p>
+
+          <div style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:20px;margin-bottom:1.5rem;">
+            <h4 style="font-size:.9rem;color:var(--ivory);margin-bottom:.6rem;">How Wagalla Estate is paid</h4>
+            <div class="comm-row"><span class="comm-label">Pay today</span><span class="comm-value">0 FCFA</span></div>
+            <div class="comm-row"><span class="comm-label">Your rent</span><span class="comm-value" id="revPrice">—</span></div>
+            <div class="comm-row"><span class="comm-label">Our commission (first month's rent)</span><span class="comm-value" id="revCommission">—</span></div>
+          </div>
+          <p style="font-size:.86rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.7;">Listing is free and nothing is paid today. When Wagalla Estate finds you a tenant, the <strong style="color:var(--ivory);">first month's rent</strong> is paid to Wagalla Estate as our commission. From the second month onward you receive 100% of the rent. Visitors pay Wagalla a separate viewing fee — it never affects your rent. Your phone number and email stay private: only Wagalla admins can see them.</p>
+
+          <div class="form-section-title">Please confirm</div>
+          <label class="filter-checkbox" style="margin-bottom:.6rem;"><input type="checkbox" id="rt1" /> I confirm all the property details and photos I provided are accurate and truthful.</label>
+          <label class="filter-checkbox" style="margin-bottom:.6rem;"><input type="checkbox" id="rt2" /> I accept that the first month's rent is paid to Wagalla Estate when a tenant is found through the platform.</label>
+          <label class="filter-checkbox" style="margin-bottom:1.5rem;"><input type="checkbox" id="rt3" /> I agree that Wagalla Estate may publish my listing and arrange viewings with prospective tenants.</label>
+
+          <div style="display:flex;gap:1rem;justify-content:space-between;">
+            <button class="btn btn-outline" onclick="prevRegStep(4)">‹ Back</button>
+            <button class="btn btn-gold" id="publishBtn" onclick="submitListing()">✓ Publish my property</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div id="regSuccess" style="display:none;">
+        <div class="reg-form-card" style="text-align:center;padding:48px 36px;">
+          <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+          <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-bottom:.5rem;">Listing Submitted!</h2>
+          <p style="color:var(--muted);margin-bottom:1.5rem;">Our team will review your property and publish it within 24 hours. You'll receive an SMS confirmation shortly.</p>
+          <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:18px;margin-bottom:1.5rem;">
+            <div style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Listing Reference</div>
+            <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--gold);font-weight:700;" id="listingRef">WGL-2025-1142</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+            <a href="dashboard.html" class="btn btn-gold">Go to Dashboard</a>
+            <a href="listings.html" class="btn btn-outline">View Listings</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end form col -->
+
+    <!-- SIDEBAR -->
+    <aside class="reg-sidebar">
+      <div class="reg-info-card">
+        <h4>Commission Rates</h4>
+        <div class="comm-row"><span class="comm-label">Standard (under 150k FCFA)</span><span class="comm-value">5%</span></div>
+        <div class="comm-row"><span class="comm-label">Premium (150k+ FCFA)</span><span class="comm-value">7%</span></div>
+        <div class="comm-row"><span class="comm-label">Guest Houses</span><span class="comm-value">3%</span></div>
+        <div class="comm-row"><span class="comm-label">Hotels (per night)</span><span class="comm-value">3%</span></div>
+      </div>
+      <div class="reg-info-card">
+        <h4>What You Get</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Listed on Wagala.cm</li>
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Professional photo hosting</li>
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Social media promotion</li>
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Booking management</li>
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Owner dashboard access</li>
+          <li style="font-size:.84rem;color:var(--muted);display:flex;gap:8px;"><span style="color:var(--gold);">✓</span> Tenant verification</li>
+        </ul>
+      </div>
+      <div class="reg-info-card" style="background:var(--gold);border-color:var(--gold);">
+        <h4 style="color:var(--dark);">Need Help?</h4>
+        <p style="font-size:.84rem;color:rgba(15,15,13,.7);margin-bottom:.8rem;">Our team is ready to assist you through the listing process.</p>
+        <a href="tel:+237650142377" style="font-size:.92rem;font-weight:700;color:var(--dark);">📞 +(237) 650-142-377</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div><div class="footer-brand-tag">Estate · Cameroon</div><p class="footer-desc">Yaoundé's trusted real estate agency since 2012.</p><p class="footer-motto">"Dream, invest, &amp; live comfortable"</p></div>
+      <div class="footer-col"><h4>Properties</h4><ul><li><a href="listings.html">Browse Listings</a></li><li><a href="register-property.html">List Your Property</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377</div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Wagala Estate. All rights reserved.</span></div>
+  </div>
+</footer>
+
+
+<script src="js/api.js"></script>
+<script src="js/register-property.js"></script>
+</body>
+</html>

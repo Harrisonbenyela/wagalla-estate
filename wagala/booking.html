@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Property Visit — WAGALA ESTATE</title>
+  <meta name="description" content="Schedule your property viewing with Wagala Estate. Choose a date, time slot and pay the visiting fee securely online." />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.jpeg" alt="Wagalla Estate" class="nav-logo-img" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">WAGALLA</span>
+        <span class="nav-logo-tag">Estate · Cameroon</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html" class="nav-cta active">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Book a Visit</span>
+    </div>
+    <p class="section-label animate-fadeup">Viewing Reservation</p>
+    <h1 class="section-title animate-fadeup delay-1">Book Your <span>Property Tour</span></h1>
+    <p class="section-subtitle animate-fadeup delay-2">Choose your preferred date and time. A 5,000 FCFA visiting fee is required to confirm your booking. Our agent will accompany you throughout.</p>
+  </div>
+</section>
+
+<!-- ==================== BOOKING BODY ==================== -->
+<section class="booking-page">
+  <div class="container">
+
+    <!-- Steps -->
+    <div class="booking-steps">
+      <div class="booking-step active">
+        <div class="step-num">1</div>
+        Select Property
+      </div>
+      <div class="booking-step" id="step2Label">
+        <div class="step-num">2</div>
+        Choose Date & Time
+      </div>
+      <div class="booking-step" id="step3Label">
+        <div class="step-num">3</div>
+        Your Details
+      </div>
+      <div class="booking-step" id="step4Label">
+        <div class="step-num">4</div>
+        Confirm
+      </div>
+    </div>
+
+    <div class="booking-grid">
+
+      <!-- LEFT: Main form -->
+      <div>
+
+        <!-- Step 1: Property selection -->
+        <div id="stepPanel1">
+          <div class="booking-form-card" style="margin-bottom:1.5rem;">
+            <h3 class="booking-form-title">Select a Property</h3>
+            <div class="form-group">
+              <label>Property Listing</label>
+              <select id="bkProperty"><option value="">Loading properties…</option></select>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn btn-gold" onclick="nextStep(1)">Continue →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Calendar & slots -->
+        <div id="stepPanel2" style="display:none;">
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <button class="cal-nav-btn" onclick="prevMonth()">‹</button>
+              <span class="cal-month-year" id="calMonthYear">January 2025</span>
+              <button class="cal-nav-btn" onclick="nextMonth()">›</button>
+            </div>
+            <div class="calendar-grid" id="calGrid"></div>
+          </div>
+
+          <div class="time-slots-section">
+            <div class="time-slots-label">Available Time Slots — <span id="selectedDateLabel" style="color:var(--gold);">Select a date above</span></div>
+            <div class="time-slots" id="timeSlots"><p style="grid-column:1/-1;font-size:.84rem;color:var(--muted)">Choose a date above to see the available times.</p></div>
+          </div>
+
+          <div style="display:flex;gap:1rem;justify-content:space-between;">
+            <button class="btn btn-outline" onclick="prevStep(2)">‹ Back</button>
+            <button class="btn btn-gold" onclick="nextStep(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Personal details -->
+        <div id="stepPanel3" style="display:none;">
+          <div class="booking-form-card">
+            <h3 class="booking-form-title">Your Information</h3>
+            <div class="grid-2" style="gap:1rem;">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Emmanuel" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Wagala" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+(237) 6XX XXX XXX" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Nationality / ID Type</label>
+              <select>
+                <option>Cameroonian National</option>
+                <option>Foreign Resident</option>
+                <option>Expat / Business</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Additional Notes (optional)</label>
+              <textarea rows="3" placeholder="Any specific requirements or questions for our agent…"></textarea>
+            </div>
+            <div style="display:flex;gap:1rem;justify-content:space-between;">
+              <button class="btn btn-outline" onclick="prevStep(3)">‹ Back</button>
+              <button class="btn btn-gold" onclick="nextStep(3)">Continue →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Payment -->
+        <div id="stepPanel4" style="display:none;">
+          <div class="booking-form-card">
+            <h3 class="booking-form-title">Confirm Your Booking</h3>
+            <p style="font-size:.86rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.7;">A visiting fee of <strong style="color:var(--gold);">5,000 FCFA</strong> secures your viewing with a Wagalla agent. <strong style="color:var(--ivory);">You do not pay on this page.</strong> After you confirm, our agent contacts you on the phone number you gave with the Mobile Money details. Your visit is confirmed once the fee is received. If you choose the property afterwards, the fee is credited toward your first rent.</p>
+            <div class="form-group">
+              <label>How will you pay the fee?</label>
+              <select id="bkPayMethod">
+                <option>MTN Mobile Money</option>
+                <option>Orange Money</option>
+                <option>Bank transfer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Payment reference (only if you have already paid)</label>
+              <input type="text" id="bkPayRef" maxlength="80" placeholder="e.g. the transaction ID from your SMS" />
+            </div>
+            <div class="fee-notice">
+              <strong>🔒 Your details are private</strong> — they are only seen by Wagalla Estate staff, never by the property owner.
+            </div>
+            <div style="display:flex;gap:1rem;justify-content:space-between;">
+              <button class="btn btn-outline" onclick="prevStep(4)">‹ Back</button>
+              <button class="btn btn-gold" id="bkConfirm" onclick="confirmBooking()">✓ Confirm Booking</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div id="stepSuccess" style="display:none;">
+          <div class="booking-form-card" style="text-align:center;padding:48px 36px;">
+            <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+            <h2 style="font-size:2rem;color:var(--gold);font-family:var(--font-display);margin-bottom:.5rem;">Booking Confirmed!</h2>
+            <p style="color:var(--muted);margin-bottom:1.5rem;">Your property viewing has been scheduled. Our agent will contact you within 30 minutes to confirm all details.</p>
+            <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:20px;margin-bottom:1.5rem;text-align:left;">
+              <div style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;">Booking Reference</div>
+              <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--gold);font-weight:700;" id="bookingRef">WGE-2025-8847</div>
+            </div>
+            <a href="listings.html" class="btn btn-outline-gold">Browse More Properties</a>
+          </div>
+        </div>
+
+      </div><!-- end left -->
+
+      <!-- RIGHT: Summary sidebar -->
+      <div>
+        <div class="booking-summary">
+          <div class="summary-title">Booking Summary</div>
+          <div class="summary-property">
+            <img class="summary-prop-img" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=200&q=80" alt="Property" />
+            <div>
+              <div class="summary-prop-name">Résidence Le Palmier</div>
+              <div class="summary-prop-loc">📍 Mvan, Yaoundé</div>
+            </div>
+          </div>
+          <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value" id="sumDate">—</span></div>
+          <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value" id="sumTime">—</span></div>
+          <div class="summary-row"><span class="summary-label">Agent</span><span class="summary-value">Assigned on confirmation</span></div>
+          <div class="summary-row"><span class="summary-label">Duration</span><span class="summary-value">~45 minutes</span></div>
+          <div class="summary-row">
+            <span class="summary-label">Visiting Fee</span>
+            <span class="summary-total">5,000 FCFA</span>
+          </div>
+
+          <div style="margin-top:1.5rem;padding:14px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:4px;font-size:.8rem;color:var(--muted);">
+            ℹ️ The 5,000 FCFA visiting fee is <strong style="color:var(--gold);">credited toward your first rent</strong> if you choose the property.
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <div class="time-slots-label" style="margin-bottom:.6rem;">Need Help?</div>
+            <div style="font-size:.86rem;color:var(--muted);">
+              📞 <a href="tel:+237650142377" style="color:var(--gold);">+(237) 650-142-377</a><br>
+              <span style="font-size:.78rem;">Mon–Fri 8h–18h · Sat 9h–15h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div>
+        <div class="footer-brand-tag">Estate · Cameroon</div>
+        <p class="footer-desc">Yaoundé's trusted real estate agency connecting property owners with quality tenants since 2012.</p>
+        <p class="footer-motto">"Dream, invest, &amp; live comfortable"</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="listings.html">Listings</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377<br>+(237) 654-766-742</div></div>
+        <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div>Yaoundé, Cameroon</div></div>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Commission Structure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wagala Estate. All rights reserved.</span>
+      <div class="footer-socials"><a href="#">f</a><a href="#">𝕏</a><a href="#">💬</a></div>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="js/api.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

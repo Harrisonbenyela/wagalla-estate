@@ -1,0 +1,18 @@
+{
+  "name": "wagalla-estate-api",
+  "version": "2.0.0",
+  "description": "Wagalla Estate API (Node.js + PostgreSQL / Neon)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:demo": "node scripts/seed-demo.js",
+    "db:demo-clear": "node scripts/seed-demo.js --clear"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

@@ -1,0 +1,397 @@
+/* ==========================================
+   WAGALA ESTATE — Listings Page Styles
+   ========================================== */
+
+.listings-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  padding: var(--section-pad) 0;
+  align-items: start;
+}
+
+/* ---- FILTER SIDEBAR ---- */
+.filter-sidebar {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-header h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.filter-clear {
+  font-size: 0.72rem;
+  color: var(--gold);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.filter-group { margin-bottom: 1.8rem; }
+
+.filter-group-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: var(--transition);
+  background: none;
+  font-family: var(--font-body);
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+
+.price-range-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold) 0%, var(--gold) 60%, var(--border) 60%);
+  outline: none;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  border: 3px solid var(--dark);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.filter-checkbox-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filter-checkbox input[type="checkbox"] {
+  accent-color: var(--gold);
+  width: 14px; height: 14px;
+  cursor: pointer;
+}
+
+.filter-checkbox:hover { color: var(--ivory); }
+
+.filter-apply {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* ---- LISTINGS MAIN ---- */
+.listings-main {}
+
+.listings-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.listings-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.listings-count strong { color: var(--ivory); }
+
+.listings-sort {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.listings-sort label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sort-select {
+  padding: 8px 14px;
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.view-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.view-btn {
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.view-btn.active, .view-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.listings-results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.listings-results.list-view {
+  grid-template-columns: 1fr;
+}
+
+.listings-results.list-view .property-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.listings-results.list-view .property-img { height: auto; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 3rem;
+}
+
+.page-btn {
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.page-btn:hover, .page-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+@media (max-width: 1024px) {
+  .listings-layout {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .listings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-sidebar {
+    position: static;
+    display: none;
+  }
+
+  .filter-sidebar.open {
+    display: block;
+  }
+
+  .listings-results {
+    grid-template-columns: 1fr;
+  }
+
+  .listings-results.list-view .property-card {
+    display: block;
+  }
+}
+
+/* ---- PROPERTY DETAIL ---- */
+.property-detail-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.property-detail-hero img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.property-detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(15,15,13,0.85) 100%);
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 8px;
+  padding: 1rem 0;
+  overflow-x: auto;
+}
+
+.gallery-thumb {
+  width: 80px; height: 60px;
+  object-fit: cover;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+
+.gallery-thumb.active, .gallery-thumb:hover {
+  opacity: 1;
+  border-color: var(--gold);
+}
+
+.property-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  padding: var(--section-pad) 0;
+}
+
+.property-detail-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.booking-widget {
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 1.5rem;
+}
+
+.booking-widget-price {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.booking-widget-per {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.fee-notice {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.fee-notice strong { color: var(--gold); }
+
+.detail-section { margin-bottom: 2.5rem; }
+
+.detail-section h2 {
+  font-size: 1.5rem;
+  color: var(--ivory);
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.amenity-item::before {
+  content: '✓';
+  color: var(--gold);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .property-detail-layout { grid-template-columns: 1fr; }
+  .property-detail-sidebar { position: static; }
+}

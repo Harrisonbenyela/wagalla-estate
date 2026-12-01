@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neighbourhood Insights — WAGALA ESTATE</title>
+  <meta name="description" content="Explore Yaoundé's neighbourhoods — schools, hospitals, transport, reviews and property prices for every area." />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .neigh-page { padding: var(--section-pad) 0; }
+    .neigh-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem; }
+    .neigh-card { background:var(--charcoal);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition); }
+    .neigh-card:hover { transform:translateY(-5px);box-shadow:var(--shadow-card); }
+    .neigh-card-img { height:180px;overflow:hidden;position:relative; }
+    .neigh-card-img img { width:100%;height:100%;object-fit:cover;transition:transform .5s; }
+    .neigh-card:hover .neigh-card-img img { transform:scale(1.06); }
+    .neigh-card-img-overlay { position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(15,15,13,.8)); }
+    .neigh-price-badge { position:absolute;bottom:12px;left:14px;background:var(--gold);color:var(--dark);padding:4px 10px;border-radius:2px;font-size:.7rem;font-weight:700; }
+    .neigh-card-body { padding:18px 20px; }
+    .neigh-name { font-size:1.1rem;color:var(--ivory);margin-bottom:.3rem; }
+    .neigh-desc { font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:1rem; }
+    .neigh-scores { display:flex;flex-direction:column;gap:.4rem; }
+    .score-row { display:flex;align-items:center;gap:8px;font-size:.78rem; }
+    .score-label { color:var(--muted);width:90px;flex-shrink:0; }
+    .score-bar { flex:1;height:4px;background:rgba(250,247,240,.1);border-radius:2px;overflow:hidden; }
+    .score-fill { height:100%;border-radius:2px;background:var(--gold); }
+    .score-val { color:var(--gold);font-weight:600;width:24px;text-align:right;flex-shrink:0; }
+    .neigh-tags { display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem; }
+    .neigh-tag { padding:3px 10px;border:1px solid var(--border);border-radius:10px;font-size:.65rem;color:var(--muted); }
+
+    .neigh-detail { display:none;background:var(--charcoal);border:1px solid var(--border);border-radius:4px;padding:36px;margin-top:2rem; }
+    .neigh-detail.open { display:block; }
+    .neigh-detail-header { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem; }
+    .neigh-detail-title { font-size:2rem; }
+    .neigh-detail-close { background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);padding:8px 14px;cursor:pointer;font-family:var(--font-body);font-size:.82rem;transition:var(--transition); }
+    .neigh-detail-close:hover { border-color:var(--gold);color:var(--gold); }
+    .services-columns { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:2rem; }
+    .service-col h5 { font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem; }
+    .service-col ul { list-style:none;display:flex;flex-direction:column;gap:.4rem; }
+    .service-col ul li { font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px; }
+    .service-col ul li::before { content:'·';color:var(--gold); }
+    .reviews-section { margin-top:1.5rem; }
+    .review-card { background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:16px;margin-bottom:1rem; }
+    .review-header { display:flex;align-items:center;gap:10px;margin-bottom:.6rem; }
+    .review-avatar { width:36px;height:36px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);font-size:.9rem; }
+    .review-author strong { font-size:.88rem;color:var(--ivory); }
+    .review-author span { font-size:.72rem;color:var(--muted); }
+    .review-stars { color:var(--gold);font-size:.8rem;margin-left:auto; }
+    .review-text { font-size:.84rem;color:var(--muted);line-height:1.6; }
+
+    @media(max-width:900px){ .neigh-grid{grid-template-columns:1fr 1fr;} .services-columns{grid-template-columns:1fr 1fr;} }
+    @media(max-width:600px){ .neigh-grid{grid-template-columns:1fr;} .services-columns{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpeg" alt="Wagala Estate" class="nav-logo-img" /><div class="nav-logo-text"><span class="nav-logo-name">WAGALLA</span><span class="nav-logo-tag">Estate · Cameroon</span></div></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="land-for-sale.html">Land for Sale</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" data-auth="show-login" id="navLoginLink">Login</a></li>
+      <li><a href="booking.html" class="nav-cta">Book a Visit</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Neighbourhoods</span></div>
+    <p class="section-label animate-fadeup">Local Insights</p>
+    <h1 class="section-title animate-fadeup delay-1">Explore <span>Yaoundé's</span> Neighbourhoods</h1>
+    <p class="section-subtitle animate-fadeup delay-2">Schools, hospitals, transport links, price ranges and community reviews — everything to help you choose the right area.</p>
+  </div>
+</section>
+
+<section class="neigh-page">
+  <div class="container">
+    <p class="section-label">Area Guide</p>
+    <h2 class="section-title">Find Your <span>Perfect Neighbourhood</span></h2>
+    <p class="section-subtitle">Click any neighbourhood to see detailed local services, price data and community reviews.</p>
+
+    <div class="neigh-grid" id="neighGrid"></div>
+
+    <!-- Detail panel -->
+    <div class="neigh-detail" id="neighDetail">
+      <div class="neigh-detail-header">
+        <div>
+          <p class="section-label" id="detailLabel">Neighbourhood</p>
+          <h2 class="section-title neigh-detail-title" id="detailName">Bastos</h2>
+          <p style="color:var(--muted);font-size:.9rem;" id="detailDesc"></p>
+        </div>
+        <button class="neigh-detail-close" onclick="closeDetail()">✕ Close</button>
+      </div>
+
+      <div class="services-columns" id="detailServices"></div>
+
+      <div style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:20px;margin-bottom:2rem;">
+        <h4 style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;">Price Range in This Area</h4>
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+          <div><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:700;" id="detailPriceMin">—</div><div style="font-size:.72rem;color:var(--muted);">Minimum / month</div></div>
+          <div><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:700;" id="detailPriceMax">—</div><div style="font-size:.72rem;color:var(--muted);">Maximum / month</div></div>
+        </div>
+        <div style="margin-top:1rem;">
+          <a id="detailListingLink" href="listings.html" class="btn btn-gold" style="padding:10px 22px;font-size:.78rem;">View Listings in This Area →</a>
+        </div>
+      </div>
+
+      <div class="reviews-section">
+        <h4 style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Community Reviews</h4>
+        <div id="detailReviews"></div>
+        <div class="new-review" style="background:var(--mid);border:1px solid var(--border);border-radius:4px;padding:16px;">
+          <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.6rem;">Add Your Review</div>
+          <textarea rows="2" placeholder="Share your experience living in this neighbourhood…" style="width:100%;padding:10px;background:rgba(250,247,240,.05);border:1px solid var(--border);border-radius:2px;color:var(--ivory);font-family:var(--font-body);outline:none;margin-bottom:.6rem;resize:none;"></textarea>
+          <button class="btn btn-gold" style="padding:8px 18px;font-size:.75rem;" onclick="addReview()">Submit Review</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><img src="images/logo.jpeg" alt="Wagala Estate Logo" class="footer-brand-logo" /><div class="footer-brand-name">WAGALLA</div><div class="footer-brand-tag">Estate · Cameroon</div><p class="footer-desc">Yaoundé's trusted real estate agency since 2012.</p><p class="footer-motto">"Dream, invest, &amp; live comfortable"</p></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="listings.html">Listings</a></li><li><a href="neighbourhoods.html">Neighbourhoods</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><div>+(237) 650-142-377</div></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Wagala Estate. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+const neighbourhoods = [
+  {
+    name:'Bastos',img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&q=70',
+    desc:'Yaoundé\'s most prestigious district. Home to embassies, expats, NGOs, and top-end villas.',
+    priceMin:'120,000 FCFA',priceMax:'350,000+ FCFA',
+    safety:9,transport:8,schools:9,amenities:9,
+    tags:['Embassies','Expat-friendly','High-end','International schools'],
+    services:{
+      Schools:['Lycée Fustel de Coulanges','American School of Yaoundé','Bastos Nursery'],
+      Hospitals:['Clinique de l\'Aéroport','Hôpital Général','CMA Bastos'],
+      Transport:['Taxi: Carrefour Bastos','Bus: Line 4','Easy car access'],
+      Shopping:['Supermarché Mont Fébé','Marché Bastos','Centre Commercial']
+    },
+    reviews:[{name:'Nkemdirim A.',stars:5,text:'Bastos is safe, quiet, and very well-connected. International groceries available. Ideal for families and expats.'},{name:'Grace M.',stars:4,text:'Premium area but worth it. Roads are well-maintained and power cuts are rare.'}]
+  },
+  {
+    name:'Biyem-Assi',img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=500&q=70',
+    desc:'Lively, middle-class neighbourhood with excellent schools, markets and transport links.',
+    priceMin:'45,000 FCFA',priceMax:'120,000 FCFA',
+    safety:7,transport:9,schools:8,amenities:8,
+    tags:['Family-friendly','Affordable','Good schools','Markets'],
+    services:{
+      Schools:['Lycée de Biyem-Assi','École Primaire Bilingue','GS CCAST'],
+      Hospitals:['CMA Biyem-Assi','Hôpital de District','Pharmacie Centrale'],
+      Transport:['Carrefour Biyem-Assi hub','Buses to all districts','Many taxis'],
+      Shopping:['Marché de Biyem-Assi','Fokou Supermarché','Casino Supercenter']
+    },
+    reviews:[{name:'Marie-Claire E.',stars:5,text:'I raised my children here. Schools are excellent and the community is warm and welcoming.'},{name:'Jean Mbarga',stars:4,text:'Great location, central for everything. Gets noisy on weekends but overall a lovely area.'}]
+  },
+  {
+    name:'Mvan',img:'https://images.unsplash.com/photo-1543872084-c7bd3822856f?w=500&q=70',
+    desc:'A growing residential area near the airport, popular with travelers and business visitors.',
+    priceMin:'35,000 FCFA',priceMax:'100,000 FCFA',
+    safety:7,transport:8,schools:6,amenities:7,
+    tags:['Near airport','Growing area','Good value','Business travel'],
+    services:{
+      Schools:['Collège Saint-Jean','École Publique Mvan','Lycée Technique Mvan'],
+      Hospitals:['Centre Médical Mvan','Pharmacie du Carrefour','CMA Mvan'],
+      Transport:['Airport proximity (4km)','Bus routes','Taxi stands'],
+      Shopping:['Marché de Mvan','Various boutiques','Local supermarkets']
+    },
+    reviews:[{name:'Alain N.',stars:4,text:'Good area if you travel often — the airport is very close. Growing fast with new infrastructure.'},{name:'Sandra B.',stars:3,text:'Still developing but getting better. Traffic can be slow during peak hours.'}]
+  },
+  {
+    name:'Omnisports',img:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500&q=70',
+    desc:'Vibrant central district with the stadium, ministries and young professional crowd.',
+    priceMin:'40,000 FCFA',priceMax:'130,000 FCFA',
+    safety:7,transport:9,schools:7,amenities:8,
+    tags:['Central','Young professionals','Vibrant','Sport & culture'],
+    services:{
+      Schools:['Lycée d\'Omnisports','École Bilingue Centrale','Université de Yaoundé I'],
+      Hospitals:['CHU de Yaoundé (nearby)','Clinique Omnisports','CMA Centre'],
+      Transport:['Excellent: central hub','All buses stop here','Abundant taxis'],
+      Shopping:['Marché Central','Mokolo Market (5min)','Shopping arcades']
+    },
+    reviews:[{name:'Rodrigue F.',stars:4,text:'Perfect for young professionals. Everything is accessible. A bit loud but very convenient.'},{name:'Pierre A.',stars:5,text:'Love the energy here. Great food options, easy to get anywhere in the city from Omnisports.'}]
+  },
+  {
+    name:'Mvog-Ada',img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500&q=70',
+    desc:'Established residential area offering mid-range properties with a strong community feel.',
+    priceMin:'50,000 FCFA',priceMax:'140,000 FCFA',
+    safety:7,transport:7,schools:7,amenities:7,
+    tags:['Residential','Mid-range','Community feel','Established'],
+    services:{
+      Schools:['Lycée de Mvog-Ada','École Catholique Saint-Luc','Collège Bilingue'],
+      Hospitals:['Hôpital Mvog-Ada','Centre de Santé du Quartier','Pharmacie Mvog-Ada'],
+      Transport:['Bus: Route 12','Taxi: Carrefour Mvog-Ada','Motor-taxis available'],
+      Shopping:['Marché Mvog-Ada','Local épiceries','Champion Supermarché']
+    },
+    reviews:[{name:'Chantal N.',stars:4,text:'Very residential and peaceful. Good for families. The community is tight-knit and welcoming.'},{name:'Emmanuel T.',stars:4,text:'Solid neighbourhood. Solid infrastructure. Not the fanciest but reliable and comfortable.'}]
+  },
+  {
+    name:'Mendong',img:'https://images.unsplash.com/photo-1494526585095-c41746248156?w=500&q=70',
+    desc:'Affordable outer district with large plots, good value for money, and growing amenities.',
+    priceMin:'30,000 FCFA',priceMax:'85,000 FCFA',
+    safety:6,transport:6,schools:6,amenities:6,
+    tags:['Affordable','Spacious','Growing','Large plots'],
+    services:{
+      Schools:['École Publique Mendong','Lycée de Mendong','Collège Adventiste'],
+      Hospitals:['Centre de Santé Mendong','Dispensaire du Quartier','Pharmacie Espérance'],
+      Transport:['Bus: Line 8 to centre','Motor-taxis','Limited options vs centre'],
+      Shopping:['Marché de Mendong','Local boutiques','Small supermarkets']
+    },
+    reviews:[{name:'Grace M.',stars:3,text:'Affordable with large plots. Transport can be a challenge but properties are excellent value.'},{name:'Paul E.',stars:4,text:'I love the space you get here. Growing fast — new roads and shops opening every year.'}]
+  },
+];
+
+const grid = document.getElementById('neighGrid');
+
+grid.innerHTML = neighbourhoods.map((n,i) => `
+  <div class="neigh-card" onclick="openDetail(${i})">
+    <div class="neigh-card-img">
+      <img src="${n.img}" alt="${n.name}" loading="lazy" />
+      <div class="neigh-card-img-overlay"></div>
+      <div class="neigh-price-badge">From ${n.priceMin}</div>
+    </div>
+    <div class="neigh-card-body">
+      <h3 class="neigh-name">${n.name}</h3>
+      <p class="neigh-desc">${n.desc}</p>
+      <div class="neigh-scores">
+        ${[['Safety',n.safety],['Transport',n.transport],['Schools',n.schools],['Amenities',n.amenities]].map(([l,v])=>`
+        <div class="score-row">
+          <span class="score-label">${l}</span>
+          <div class="score-bar"><div class="score-fill" style="width:${v*10}%"></div></div>
+          <span class="score-val">${v}</span>
+        </div>`).join('')}
+      </div>
+      <div class="neigh-tags">${n.tags.map(t=>`<span class="neigh-tag">${t}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+
+function openDetail(i) {
+  const n = neighbourhoods[i];
+  document.getElementById('detailName').textContent = n.name;
+  document.getElementById('detailDesc').textContent = n.desc;
+  document.getElementById('detailPriceMin').textContent = n.priceMin;
+  document.getElementById('detailPriceMax').textContent = n.priceMax;
+  document.getElementById('detailLabel').textContent = 'Neighbourhood Guide';
+  document.getElementById('detailServices').innerHTML = Object.entries(n.services).map(([cat,items])=>`
+    <div class="service-col">
+      <h5>${cat}</h5>
+      <ul>${items.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>`).join('');
+  document.getElementById('detailReviews').innerHTML = n.reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">${r.name.charAt(0)}</div>
+        <div class="review-author"><strong>${r.name}</strong><span style="display:block;font-size:.7rem;color:var(--muted);">Resident</span></div>
+        <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      </div>
+      <p class="review-text">${r.text}</p>
+    </div>`).join('');
+  const detail = document.getElementById('neighDetail');
+  detail.classList.add('open');
+  setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function closeDetail() {
+  document.getElementById('neighDetail').classList.remove('open');
+}
+
+function addReview() {
+  const ta = document.querySelector('.new-review textarea');
+  const text = ta.value.trim();
+  if (!text) return;
+  const reviews = document.getElementById('detailReviews');
+  reviews.insertAdjacentHTML('afterbegin',`
+    <div class="review-card" style="border-color:rgba(201,168,76,.4);">
+      <div class="review-header">
+        <div class="review-avatar">Y</div>
+        <div class="review-author"><strong>You</strong><span style="display:block;font-size:.7rem;color:var(--muted);">Just now</span></div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">${text}</p>
+    </div>`);
+  ta.value = '';
+}
+</script>
+<script src="js/api.js"></script>
+</body>
+</html>
